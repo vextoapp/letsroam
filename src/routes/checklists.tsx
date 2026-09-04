@@ -170,7 +170,7 @@ function PackingList() {
       </div>
       <div className="mt-2">
         {PERSONAL_PACKING.map((item) => (
-          <CheckItem key={item} listKey="packing" item={item} owner={me?.id} />
+          <CheckItem key={item} listKey="packing" item={item} owner={me?.id ?? null} />
         ))}
       </div>
     </section>
