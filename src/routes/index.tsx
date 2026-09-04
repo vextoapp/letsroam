@@ -3,6 +3,8 @@ import { useEffect, useState } from "react";
 import { AlertTriangle, ArrowRight, CheckCircle2, ExternalLink, MapPin } from "lucide-react";
 import heroImg from "@/assets/twelve-apostles-hero.jpg";
 import {
+  BUDGET_TOTAL_HIGH,
+  BUDGET_TOTAL_LOW,
   CAMPSITES,
   CREW,
   CREW_LISTS,
@@ -12,7 +14,7 @@ import {
   TRIP,
 } from "@/lib/trip-data";
 import { useCrew } from "@/lib/crew-context";
-import { useCastVote, useSettings, useUpdateSettings, useVotes } from "@/lib/trip-state";
+import { money, useCastVote, useExpenses, useSettings, useUpdateSettings, useVotes } from "@/lib/trip-state";
 import { CheckItem, ProgressBar, countDone, useCheckMap } from "@/components/CheckItem";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -61,6 +63,8 @@ function Dashboard() {
   const map = useCheckMap();
   const { data: votes } = useVotes();
   const { data: settings } = useSettings();
+  const { data: expenses } = useExpenses();
+  const spent = (expenses ?? []).reduce((sum, e) => sum + e.amount_cents, 0);
   const castVote = useCastVote();
   const updateSettings = useUpdateSettings();
 
@@ -317,11 +321,51 @@ function Dashboard() {
             <ProgressBar done={groceryDone} total={groceryItems.length} />
           </div>
         </div>
-        <Button asChild variant="secondary" className="mt-3 w-full">
-          <Link to="/checklists">
-            Open the checklists <ArrowRight className="ml-1.5 h-4 w-4" />
-          </Link>
-        </Button>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <Button asChild variant="secondary">
+            <Link to="/checklists">
+              Open the checklists <ArrowRight className="ml-1.5 h-4 w-4" />
+            </Link>
+          </Button>
+          <Button asChild variant="secondary">
+            <Link to="/shop">
+              Shop the grocery list <ArrowRight className="ml-1.5 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      {/* Spend */}
+      <section>
+        <h2 className="trip-heading text-2xl">Money</h2>
+        <div className="mt-3 rounded-2xl border border-border bg-card p-4">
+          <div className="flex items-end justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                Spent so far
+              </p>
+              <p className="font-display text-3xl leading-none text-primary">{money(spent)}</p>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              of {money(BUDGET_TOTAL_LOW * 100)}–{money(BUDGET_TOTAL_HIGH * 100)} planned
+              <br />
+              {money(Math.round(spent / CREW.length))} each so far
+            </p>
+          </div>
+          <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-secondary">
+            <div
+              className="h-full rounded-full bg-primary"
+              style={{
+                width: `${Math.min(100, (spent / (BUDGET_TOTAL_HIGH * 100)) * 100)}%`,
+              }}
+            />
+          </div>
+          <Button asChild variant="secondary" className="mt-3 w-full">
+            <Link to="/budget">
+              Open the budget tracker <ArrowRight className="ml-1.5 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
       </section>
 
       {/* Reminders */}

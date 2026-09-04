@@ -15,6 +15,7 @@ import { Route as ChecklistsRouteImport } from './routes/checklists'
 import { Route as ItineraryRouteImport } from './routes/itinerary'
 import { Route as MealsRouteImport } from './routes/meals'
 import { Route as NotesRouteImport } from './routes/notes'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SightsRouteImport } from './routes/sights'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const NotesRoute = NotesRouteImport.update({
   path: '/notes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SightsRoute = SightsRouteImport.update({
   id: '/sights',
   path: '/sights',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/itinerary': typeof ItineraryRoute
   '/meals': typeof MealsRoute
   '/notes': typeof NotesRoute
+  '/shop': typeof ShopRoute
   '/sights': typeof SightsRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/itinerary': typeof ItineraryRoute
   '/meals': typeof MealsRoute
   '/notes': typeof NotesRoute
+  '/shop': typeof ShopRoute
   '/sights': typeof SightsRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/itinerary': typeof ItineraryRoute
   '/meals': typeof MealsRoute
   '/notes': typeof NotesRoute
+  '/shop': typeof ShopRoute
   '/sights': typeof SightsRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/itinerary'
     | '/meals'
     | '/notes'
+    | '/shop'
     | '/sights'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/itinerary'
     | '/meals'
     | '/notes'
+    | '/shop'
     | '/sights'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/itinerary'
     | '/meals'
     | '/notes'
+    | '/shop'
     | '/sights'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   ItineraryRoute: typeof ItineraryRoute
   MealsRoute: typeof MealsRoute
   NotesRoute: typeof NotesRoute
+  ShopRoute: typeof ShopRoute
   SightsRoute: typeof SightsRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NotesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sights': {
       id: '/sights'
       path: '/sights'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   ItineraryRoute: ItineraryRoute,
   MealsRoute: MealsRoute,
   NotesRoute: NotesRoute,
+  ShopRoute: ShopRoute,
   SightsRoute: SightsRoute,
 }
 export const routeTree = rootRouteImport
