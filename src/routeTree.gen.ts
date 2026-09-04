@@ -9,6 +9,8 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as GatedRouteRouteImport } from './routes/_gated/route'
+import { Route as UnlockRouteImport } from './routes/unlock'
 import { Route as GatedIndexRouteImport } from './routes/_gated/index'
 import { Route as GatedBudgetRouteImport } from './routes/_gated/budget'
 import { Route as GatedChecklistsRouteImport } from './routes/_gated/checklists'
@@ -18,48 +20,59 @@ import { Route as GatedNotesRouteImport } from './routes/_gated/notes'
 import { Route as GatedShopRouteImport } from './routes/_gated/shop'
 import { Route as GatedSightsRouteImport } from './routes/_gated/sights'
 
-const GatedIndexRoute = GatedIndexRouteImport.update({
-  id: '/_gated/',
-  path: '/',
+const GatedRouteRoute = GatedRouteRouteImport.update({
+  id: '/_gated',
   getParentRoute: () => rootRouteImport,
+} as any)
+const UnlockRoute = UnlockRouteImport.update({
+  id: '/unlock',
+  path: '/unlock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GatedIndexRoute = GatedIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GatedRouteRoute,
 } as any)
 const GatedBudgetRoute = GatedBudgetRouteImport.update({
-  id: '/_gated/budget',
+  id: '/budget',
   path: '/budget',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => GatedRouteRoute,
 } as any)
 const GatedChecklistsRoute = GatedChecklistsRouteImport.update({
-  id: '/_gated/checklists',
+  id: '/checklists',
   path: '/checklists',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => GatedRouteRoute,
 } as any)
 const GatedItineraryRoute = GatedItineraryRouteImport.update({
-  id: '/_gated/itinerary',
+  id: '/itinerary',
   path: '/itinerary',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => GatedRouteRoute,
 } as any)
 const GatedMealsRoute = GatedMealsRouteImport.update({
-  id: '/_gated/meals',
+  id: '/meals',
   path: '/meals',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => GatedRouteRoute,
 } as any)
 const GatedNotesRoute = GatedNotesRouteImport.update({
-  id: '/_gated/notes',
+  id: '/notes',
   path: '/notes',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => GatedRouteRoute,
 } as any)
 const GatedShopRoute = GatedShopRouteImport.update({
-  id: '/_gated/shop',
+  id: '/shop',
   path: '/shop',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => GatedRouteRoute,
 } as any)
 const GatedSightsRoute = GatedSightsRouteImport.update({
-  id: '/_gated/sights',
+  id: '/sights',
   path: '/sights',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => GatedRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof GatedIndexRoute
+  '/unlock': typeof UnlockRoute
   '/budget': typeof GatedBudgetRoute
   '/checklists': typeof GatedChecklistsRoute
   '/itinerary': typeof GatedItineraryRoute
@@ -67,9 +80,9 @@ export interface FileRoutesByFullPath {
   '/notes': typeof GatedNotesRoute
   '/shop': typeof GatedShopRoute
   '/sights': typeof GatedSightsRoute
-  '/': typeof GatedIndexRoute
 }
 export interface FileRoutesByTo {
+  '/unlock': typeof UnlockRoute
   '/budget': typeof GatedBudgetRoute
   '/checklists': typeof GatedChecklistsRoute
   '/itinerary': typeof GatedItineraryRoute
@@ -81,6 +94,8 @@ export interface FileRoutesByTo {
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
+  '/_gated': typeof GatedRouteRouteWithChildren
+  '/unlock': typeof UnlockRoute
   '/_gated/budget': typeof GatedBudgetRoute
   '/_gated/checklists': typeof GatedChecklistsRoute
   '/_gated/itinerary': typeof GatedItineraryRoute
@@ -93,6 +108,8 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
+    | '/unlock'
     | '/budget'
     | '/checklists'
     | '/itinerary'
@@ -100,9 +117,9 @@ export interface FileRouteTypes {
     | '/notes'
     | '/shop'
     | '/sights'
-    | '/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/unlock'
     | '/budget'
     | '/checklists'
     | '/itinerary'
@@ -113,6 +130,8 @@ export interface FileRouteTypes {
     | '/'
   id:
     | '__root__'
+    | '/_gated'
+    | '/unlock'
     | '/_gated/budget'
     | '/_gated/checklists'
     | '/_gated/itinerary'
@@ -124,6 +143,86 @@ export interface FileRouteTypes {
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
+  GatedRouteRoute: typeof GatedRouteRouteWithChildren
+  UnlockRoute: typeof UnlockRoute
+}
+
+declare module '@tanstack/react-router' {
+  interface FileRoutesByPath {
+    '/_gated': {
+      id: '/_gated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof GatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unlock': {
+      id: '/unlock'
+      path: '/unlock'
+      fullPath: '/unlock'
+      preLoaderRoute: typeof UnlockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_gated/': {
+      id: '/_gated/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof GatedIndexRouteImport
+      parentRoute: typeof GatedRouteRoute
+    }
+    '/_gated/budget': {
+      id: '/_gated/budget'
+      path: '/budget'
+      fullPath: '/budget'
+      preLoaderRoute: typeof GatedBudgetRouteImport
+      parentRoute: typeof GatedRouteRoute
+    }
+    '/_gated/checklists': {
+      id: '/_gated/checklists'
+      path: '/checklists'
+      fullPath: '/checklists'
+      preLoaderRoute: typeof GatedChecklistsRouteImport
+      parentRoute: typeof GatedRouteRoute
+    }
+    '/_gated/itinerary': {
+      id: '/_gated/itinerary'
+      path: '/itinerary'
+      fullPath: '/itinerary'
+      preLoaderRoute: typeof GatedItineraryRouteImport
+      parentRoute: typeof GatedRouteRoute
+    }
+    '/_gated/meals': {
+      id: '/_gated/meals'
+      path: '/meals'
+      fullPath: '/meals'
+      preLoaderRoute: typeof GatedMealsRouteImport
+      parentRoute: typeof GatedRouteRoute
+    }
+    '/_gated/notes': {
+      id: '/_gated/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof GatedNotesRouteImport
+      parentRoute: typeof GatedRouteRoute
+    }
+    '/_gated/shop': {
+      id: '/_gated/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof GatedShopRouteImport
+      parentRoute: typeof GatedRouteRoute
+    }
+    '/_gated/sights': {
+      id: '/_gated/sights'
+      path: '/sights'
+      fullPath: '/sights'
+      preLoaderRoute: typeof GatedSightsRouteImport
+      parentRoute: typeof GatedRouteRoute
+    }
+  }
+}
+
+interface GatedRouteRouteChildren {
   GatedBudgetRoute: typeof GatedBudgetRoute
   GatedChecklistsRoute: typeof GatedChecklistsRoute
   GatedItineraryRoute: typeof GatedItineraryRoute
@@ -134,68 +233,7 @@ export interface RootRouteChildren {
   GatedIndexRoute: typeof GatedIndexRoute
 }
 
-declare module '@tanstack/react-router' {
-  interface FileRoutesByPath {
-    '/_gated/': {
-      id: '/_gated/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof GatedIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_gated/budget': {
-      id: '/_gated/budget'
-      path: '/budget'
-      fullPath: '/budget'
-      preLoaderRoute: typeof GatedBudgetRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_gated/checklists': {
-      id: '/_gated/checklists'
-      path: '/checklists'
-      fullPath: '/checklists'
-      preLoaderRoute: typeof GatedChecklistsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_gated/itinerary': {
-      id: '/_gated/itinerary'
-      path: '/itinerary'
-      fullPath: '/itinerary'
-      preLoaderRoute: typeof GatedItineraryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_gated/meals': {
-      id: '/_gated/meals'
-      path: '/meals'
-      fullPath: '/meals'
-      preLoaderRoute: typeof GatedMealsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_gated/notes': {
-      id: '/_gated/notes'
-      path: '/notes'
-      fullPath: '/notes'
-      preLoaderRoute: typeof GatedNotesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_gated/shop': {
-      id: '/_gated/shop'
-      path: '/shop'
-      fullPath: '/shop'
-      preLoaderRoute: typeof GatedShopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_gated/sights': {
-      id: '/_gated/sights'
-      path: '/sights'
-      fullPath: '/sights'
-      preLoaderRoute: typeof GatedSightsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-  }
-}
-
-const rootRouteChildren: RootRouteChildren = {
+const GatedRouteRouteChildren: GatedRouteRouteChildren = {
   GatedBudgetRoute: GatedBudgetRoute,
   GatedChecklistsRoute: GatedChecklistsRoute,
   GatedItineraryRoute: GatedItineraryRoute,
@@ -204,6 +242,15 @@ const rootRouteChildren: RootRouteChildren = {
   GatedShopRoute: GatedShopRoute,
   GatedSightsRoute: GatedSightsRoute,
   GatedIndexRoute: GatedIndexRoute,
+}
+
+const GatedRouteRouteWithChildren = GatedRouteRoute._addFileChildren(
+  GatedRouteRouteChildren,
+)
+
+const rootRouteChildren: RootRouteChildren = {
+  GatedRouteRoute: GatedRouteRouteWithChildren,
+  UnlockRoute: UnlockRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
