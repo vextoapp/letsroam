@@ -710,3 +710,159 @@ export const COLD_WARNING =
   "5–8°C night warning: the Victorian coast drops to 5–8°C in September. It will be cold — do not underestimate it.";
 
 export const ALL_STOPS = DAYS.flatMap((d) => d.stops);
+
+// ---------------------------------------------------------------------------
+// Budget — planned figures taken from the trip plan (per-person costs × 4 crew)
+// ---------------------------------------------------------------------------
+
+export type BudgetLine = {
+  id: string;
+  label: string;
+  note?: string;
+  category: ExpenseCategory;
+  /** Crew total in dollars. */
+  low: number;
+  high: number;
+};
+
+export type BudgetDay = {
+  id: string;
+  label: string;
+  date: string;
+  lines: BudgetLine[];
+};
+
+export type ExpenseCategory = "food" | "fuel" | "campsite" | "groceries" | "firewood" | "other";
+
+export const EXPENSE_CATEGORIES: { id: ExpenseCategory; label: string }[] = [
+  { id: "food", label: "Food & drinks" },
+  { id: "groceries", label: "Groceries" },
+  { id: "fuel", label: "Fuel" },
+  { id: "campsite", label: "Campsite" },
+  { id: "firewood", label: "Firewood" },
+  { id: "other", label: "Other" },
+];
+
+export const BUDGET: BudgetDay[] = [
+  {
+    id: "prep",
+    label: "Thursday prep",
+    date: "10 Sep",
+    lines: [
+      {
+        id: "prep-groceries",
+        label: "Grocery run, Canberra",
+        note: "Full list — meat, produce, pantry, snacks, drinks",
+        category: "groceries",
+        low: 180,
+        high: 260,
+      },
+      {
+        id: "prep-ice",
+        label: "Eski ice + last bits",
+        category: "other",
+        low: 15,
+        high: 30,
+      },
+    ],
+  },
+  {
+    id: "friday",
+    label: "Friday",
+    date: "11 Sep",
+    lines: [
+      {
+        id: "fri-fuel",
+        label: "Fuel: Canberra → camp",
+        note: "Fill in Canberra, top up Goulburn/Geelong",
+        category: "fuel",
+        low: 110,
+        high: 150,
+      },
+      {
+        id: "fri-goulburn",
+        label: "Goulburn breakfast",
+        note: "$20–25 pp × 4",
+        category: "food",
+        low: 80,
+        high: 100,
+      },
+      {
+        id: "fri-campsite",
+        label: "Campsite, 2 nights",
+        note: "Parks Victoria booking, unpowered site",
+        category: "campsite",
+        low: 40,
+        high: 70,
+      },
+      {
+        id: "fri-firewood",
+        label: "Firewood ×2–3 bags",
+        note: "Colac / Camperdown petrol station",
+        category: "firewood",
+        low: 30,
+        high: 50,
+      },
+    ],
+  },
+  {
+    id: "saturday",
+    label: "Saturday",
+    date: "12 Sep",
+    lines: [
+      {
+        id: "sat-town",
+        label: "Port Campbell town — coffee & snacks",
+        category: "food",
+        low: 40,
+        high: 60,
+      },
+      {
+        id: "sat-extras",
+        label: "Extra ice / firewood top-up",
+        category: "other",
+        low: 20,
+        high: 40,
+      },
+    ],
+  },
+  {
+    id: "sunday",
+    label: "Sunday",
+    date: "13 Sep",
+    lines: [
+      {
+        id: "sun-apollo",
+        label: "Apollo Bay lunch",
+        note: "$25–35 pp × 4",
+        category: "food",
+        low: 100,
+        high: 140,
+      },
+      {
+        id: "sun-dinner",
+        label: "Geelong waterfront dinner",
+        note: "$30–40 pp × 4",
+        category: "food",
+        low: 120,
+        high: 160,
+      },
+      {
+        id: "sun-fuel",
+        label: "Fuel: coast → Canberra",
+        category: "fuel",
+        low: 110,
+        high: 150,
+      },
+    ],
+  },
+];
+
+export const BUDGET_TOTAL_LOW = BUDGET.reduce(
+  (sum, d) => sum + d.lines.reduce((s, l) => s + l.low, 0),
+  0,
+);
+export const BUDGET_TOTAL_HIGH = BUDGET.reduce(
+  (sum, d) => sum + d.lines.reduce((s, l) => s + l.high, 0),
+  0,
+);
