@@ -59,6 +59,63 @@ export type Database = {
         }
         Relationships: []
       }
+      expenses: {
+        Row: {
+          amount_cents: number
+          category: string
+          created_at: string
+          day_id: string
+          id: string
+          label: string
+          paid_by: string
+        }
+        Insert: {
+          amount_cents?: number
+          category?: string
+          created_at?: string
+          day_id: string
+          id?: string
+          label: string
+          paid_by: string
+        }
+        Update: {
+          amount_cents?: number
+          category?: string
+          created_at?: string
+          day_id?: string
+          id?: string
+          label?: string
+          paid_by?: string
+        }
+        Relationships: []
+      }
+      item_prices: {
+        Row: {
+          cents: number
+          item_id: string
+          key: string
+          list_key: string
+          set_by: string
+          updated_at: string
+        }
+        Insert: {
+          cents?: number
+          item_id: string
+          key: string
+          list_key: string
+          set_by: string
+          updated_at?: string
+        }
+        Update: {
+          cents?: number
+          item_id?: string
+          key?: string
+          list_key?: string
+          set_by?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       notes: {
         Row: {
           author: string

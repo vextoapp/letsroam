@@ -1,5 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Check, Info, ShoppingCart, Snowflake } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Check, Info, ShoppingCart, Snowflake } from "lucide-react";
 import {
   COLD_WARNING,
   CREW,
@@ -12,6 +12,7 @@ import {
 import { useCrew } from "@/lib/crew-context";
 import { CheckItem, ProgressBar, countDone, useCheckMap } from "@/components/CheckItem";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/checklists")({
   head: () => ({
@@ -61,16 +62,24 @@ function Checklists() {
 
         <TabsContent value="shop" className="mt-4 space-y-3">
           <GroceryHeader />
-          {GROCERIES.map((section) => (
-            <section key={section.id} className="rounded-2xl border border-border bg-card p-4">
-              <h2 className="font-display text-xl uppercase">{section.title}</h2>
-              <div className="mt-2">
-                {section.items.map((item) => (
-                  <CheckItem key={item} listKey="groceries" item={item} />
-                ))}
-              </div>
-            </section>
-          ))}
+          <Button asChild className="w-full">
+            <Link to="/shop">
+              Open shop mode <ArrowRight className="ml-1.5 h-4 w-4" />
+            </Link>
+          </Button>
+          <div className="rounded-2xl border border-border bg-card p-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              What's left by section
+            </p>
+            <div className="mt-3 space-y-3">
+              {GROCERIES.map((section) => (
+                <SectionProgress key={section.id} id={section.id} />
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-muted-foreground">
+              Ticking, searching and pricing all happen in shop mode — one shared list for the run.
+            </p>
+          </div>
         </TabsContent>
 
         <TabsContent value="pack" className="mt-4 space-y-3">
@@ -133,6 +142,23 @@ function CrewCard({ crewId }: { crewId: string }) {
         </div>
       </div>
     </section>
+  );
+}
+
+function SectionProgress({ id }: { id: string }) {
+  const section = GROCERIES.find((s) => s.id === id)!;
+  const map = useCheckMap();
+  const done = countDone(map, "groceries", section.items);
+  return (
+    <div>
+      <div className="mb-1 flex items-center justify-between gap-2">
+        <span className="font-display text-lg uppercase">{section.title}</span>
+        <span className="text-[11px] uppercase tracking-wider text-muted-foreground">
+          {section.items.length - done === 0 ? "Done" : `${section.items.length - done} left`}
+        </span>
+      </div>
+      <ProgressBar done={done} total={section.items.length} />
+    </div>
   );
 }
 

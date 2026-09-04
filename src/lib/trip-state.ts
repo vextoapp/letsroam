@@ -14,6 +14,22 @@ export type CheckRow = {
 export type VoteRow = { crew_id: string; choice: string; voted_at: string };
 export type NoteRow = { id: string; author: string; body: string; created_at: string };
 export type SettingsRow = { id: number; booked: boolean; chosen_site: string | null };
+export type ExpenseRow = {
+  id: string;
+  day_id: string;
+  category: string;
+  label: string;
+  amount_cents: number;
+  paid_by: string;
+  created_at: string;
+};
+export type PriceRow = {
+  key: string;
+  list_key: string;
+  item_id: string;
+  cents: number;
+  set_by: string;
+};
 
 export function checkKey(listKey: string, itemId: string, owner?: string | null) {
   return `${listKey}|${itemId}|${owner ?? "_shared"}`;
@@ -36,6 +52,12 @@ export function useTripRealtime() {
       )
       .on("postgres_changes", { event: "*", schema: "public", table: "notes" }, () =>
         qc.invalidateQueries({ queryKey: ["notes"] }),
+      )
+      .on("postgres_changes", { event: "*", schema: "public", table: "expenses" }, () =>
+        qc.invalidateQueries({ queryKey: ["expenses"] }),
+      )
+      .on("postgres_changes", { event: "*", schema: "public", table: "item_prices" }, () =>
+        qc.invalidateQueries({ queryKey: ["prices"] }),
       )
       .subscribe();
 
@@ -176,3 +198,111 @@ export function useDeleteNote() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["notes"] }),
   });
 }
+
+// --------------------------------------------------------------------------
+// Budget
+// --------------------------------------------------------------------------
+
+export function useExpenses() {
+  return useQuery({
+    queryKey: ["expenses"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("expenses")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as ExpenseRow[];
+    },
+  });
+}
+
+export function useAddExpense() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: {
+      dayId: string;
+      category: string;
+      label: string;
+      amountCents: number;
+      paidBy: string;
+    }) => {
+      const { error } = await supabase.from("expenses").insert({
+        day_id: input.dayId,
+        category: input.category,
+        label: input.label,
+        amount_cents: input.amountCents,
+        paid_by: input.paidBy,
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["expenses"] }),
+  });
+}
+
+export function useDeleteExpense() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("expenses").delete().eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["expenses"] }),
+  });
+}
+
+// --------------------------------------------------------------------------
+// Grocery item prices
+// --------------------------------------------------------------------------
+
+export function useItemPrices() {
+  return useQuery({
+    queryKey: ["prices"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("item_prices").select("*");
+      if (error) throw error;
+      return (data ?? []) as PriceRow[];
+    },
+  });
+}
+
+export function usePriceMap(listKey: string) {
+  const { data } = useItemPrices();
+  const map = new Map<string, number>();
+  for (const row of data ?? []) {
+    if (row.list_key === listKey) map.set(row.item_id, row.cents);
+  }
+  return map;
+}
+
+export function useSetItemPrice() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: {
+      listKey: string;
+      itemId: string;
+      cents: number | null;
+      setBy: string;
+    }) => {
+      const key = `${input.listKey}|${input.itemId}`;
+      if (input.cents === null || input.cents <= 0) {
+        const { error } = await supabase.from("item_prices").delete().eq("key", key);
+        if (error) throw error;
+        return;
+      }
+      const { error } = await supabase.from("item_prices").upsert({
+        key,
+        list_key: input.listKey,
+        item_id: input.itemId,
+        cents: input.cents,
+        set_by: input.setBy,
+        updated_at: new Date().toISOString(),
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["prices"] }),
+  });
+}
+
+export const money = (cents: number) =>
+  new Intl.NumberFormat("en-AU", { style: "currency", currency: "AUD", maximumFractionDigits: cents % 100 === 0 ? 0 : 2 }).format(cents / 100);
