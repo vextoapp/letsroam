@@ -1,7 +1,9 @@
-import { Link } from "@tanstack/react-router";
-import { Home, Route as RouteIcon, Camera, UtensilsCrossed, ListChecks, MessageSquare, ShoppingCart, Wallet } from "lucide-react";
+import { Link, useRouter } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { Home, Route as RouteIcon, Camera, UtensilsCrossed, ListChecks, MessageSquare, ShoppingCart, Wallet, Lock } from "lucide-react";
 import { useCrew } from "@/lib/crew-context";
 import { useTripRealtime } from "@/lib/trip-state";
+import { lockSite } from "@/lib/gate.functions";
 import type { ReactNode } from "react";
 
 const NAV = [
@@ -17,7 +19,16 @@ const NAV = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { me, clear } = useCrew();
+  const router = useRouter();
+  const lock = useServerFn(lockSite);
   useTripRealtime();
+
+  const handleLock = async () => {
+    await lock({});
+    clear();
+    await router.invalidate();
+    await router.navigate({ to: "/unlock", replace: true });
+  };
 
   return (
     <div className="min-h-screen pb-24">
