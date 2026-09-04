@@ -11,9 +11,6 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { CrewProvider } from "@/lib/crew-context";
-import { CrewGate } from "@/components/CrewGate";
-import { AppShell } from "@/components/AppShell";
 
 function NotFoundComponent() {
   return (
@@ -122,14 +119,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CrewProvider>
-        <CrewGate>
-          <AppShell>
-            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-            <Outlet />
-          </AppShell>
-        </CrewGate>
-      </CrewProvider>
+      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <Outlet />
     </QueryClientProvider>
   );
 }

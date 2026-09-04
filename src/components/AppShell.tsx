@@ -1,7 +1,9 @@
-import { Link } from "@tanstack/react-router";
-import { Home, Route as RouteIcon, Camera, UtensilsCrossed, ListChecks, MessageSquare, ShoppingCart, Wallet } from "lucide-react";
+import { Link, useRouter } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { Home, Route as RouteIcon, Camera, UtensilsCrossed, ListChecks, MessageSquare, ShoppingCart, Wallet, Lock } from "lucide-react";
 import { useCrew } from "@/lib/crew-context";
 import { useTripRealtime } from "@/lib/trip-state";
+import { lockSite } from "@/lib/gate.functions";
 import type { ReactNode } from "react";
 
 const NAV = [
@@ -17,7 +19,16 @@ const NAV = [
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { me, clear } = useCrew();
+  const router = useRouter();
+  const lock = useServerFn(lockSite);
   useTripRealtime();
+
+  const handleLock = async () => {
+    await lock({});
+    clear();
+    await router.invalidate();
+    await router.navigate({ to: "/unlock", replace: true });
+  };
 
   return (
     <div className="min-h-screen pb-24">
@@ -29,15 +40,25 @@ export function AppShell({ children }: { children: ReactNode }) {
               Boy Trip
             </span>
           </Link>
-          <button
-            onClick={clear}
-            className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
-          >
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/20 font-display text-[11px] text-primary">
-              {me?.initials}
-            </span>
-            {me?.name}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={clear}
+              className="flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
+            >
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/20 font-display text-[11px] text-primary">
+                {me?.initials}
+              </span>
+              {me?.name}
+            </button>
+            <button
+              onClick={handleLock}
+              aria-label="Lock this device"
+              title="Lock this device"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground"
+            >
+              <Lock className="h-3.5 w-3.5" />
+            </button>
+          </div>
         </div>
       </header>
 

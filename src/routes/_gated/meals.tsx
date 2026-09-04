@@ -5,7 +5,7 @@ import { MEALS, type Meal } from "@/lib/trip-data";
 import { CheckItem, ProgressBar, countDone, useCheckMap } from "@/components/CheckItem";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/meals")({
+export const Route = createFileRoute("/_gated/meals")({
   head: () => ({
     meta: [
       { title: "The Campfire Kitchen | 100% Halal Camp Menu" },

@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 
 const LIST = "groceries";
 
-export const Route = createFileRoute("/shop")({
+export const Route = createFileRoute("/_gated/shop")({
   head: () => ({
     meta: [
       { title: "Grocery Shop Mode | Boy Trip HQ" },

@@ -6,7 +6,7 @@ import { checkKey, useToggleCheck } from "@/lib/trip-state";
 import { useCheckMap } from "@/components/CheckItem";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/sights")({
+export const Route = createFileRoute("/_gated/sights")({
   head: () => ({
     meta: [
       { title: "Sightseeing Guide | Twelve Apostles & Great Ocean Road" },
