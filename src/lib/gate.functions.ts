@@ -49,8 +49,7 @@ export const lockSite = createServerFn({ method: "POST" }).handler(async () => {
   return { ok: true as const };
 });
 
-export const requireUnlocked = createServerFn({ method: "GET" }).handler(async () => {
+export const getGateStatus = createServerFn({ method: "GET" }).handler(async () => {
   const session = await useSession<GateSession>(getSessionConfig());
-  if (!session.data.unlocked) throw redirect({ to: "/unlock" });
-  return { unlocked: true as const };
+  return { unlocked: session.data.unlocked === true };
 });
