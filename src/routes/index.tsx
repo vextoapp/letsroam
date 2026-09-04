@@ -353,6 +353,10 @@ function Dashboard() {
           ))}
         </dl>
       </section>
+
+      <p className="pb-2 text-center text-xs uppercase tracking-[0.2em] text-muted-foreground">
+        Trip organised with love. Now someone book the campsite.
+      </p>
     </div>
   );
 }
