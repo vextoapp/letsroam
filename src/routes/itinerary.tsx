@@ -48,8 +48,8 @@ function Itinerary() {
   if (now !== null) {
     const past = ALL_STOPS.filter((s) => new Date(s.at).getTime() <= now);
     const future = ALL_STOPS.filter((s) => new Date(s.at).getTime() > now);
-    currentId = past.length ? past[past.length - 1].id : null;
-    nextId = future.length ? future[0].id : null;
+    currentId = past[past.length - 1]?.id ?? null;
+    nextId = future[0]?.id ?? null;
   }
 
   const tripStarted = now !== null && now >= new Date(TRIP.departISO).getTime();
