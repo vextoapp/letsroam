@@ -12,7 +12,10 @@ function getSessionConfig() {
     cookie: {
       httpOnly: true,
       secure: true,
-      sameSite: "lax" as const,
+      // "none" so the session cookie also survives inside the embedded preview
+      // iframe, where a Lax cookie would be dropped as third-party.
+      sameSite: "none" as const,
+
       path: "/",
     },
   };
