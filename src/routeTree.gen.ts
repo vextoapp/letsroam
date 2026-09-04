@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ItineraryRouteImport } from './routes/itinerary'
+import { Route as SightsRouteImport } from './routes/sights'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const ItineraryRoute = ItineraryRouteImport.update({
   path: '/itinerary',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SightsRoute = SightsRouteImport.update({
+  id: '/sights',
+  path: '/sights',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/itinerary': typeof ItineraryRoute
+  '/sights': typeof SightsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/itinerary': typeof ItineraryRoute
+  '/sights': typeof SightsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/itinerary': typeof ItineraryRoute
+  '/sights': typeof SightsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/itinerary'
+  fullPaths: '/' | '/itinerary' | '/sights'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/itinerary'
-  id: '__root__' | '/' | '/itinerary'
+  to: '/' | '/itinerary' | '/sights'
+  id: '__root__' | '/' | '/itinerary' | '/sights'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ItineraryRoute: typeof ItineraryRoute
+  SightsRoute: typeof SightsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ItineraryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sights': {
+      id: '/sights'
+      path: '/sights'
+      fullPath: '/sights'
+      preLoaderRoute: typeof SightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ItineraryRoute: ItineraryRoute,
+  SightsRoute: SightsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
