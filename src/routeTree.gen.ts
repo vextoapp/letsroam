@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ChecklistsRouteImport } from './routes/checklists'
+import { Route as ItineraryRouteImport } from './routes/itinerary'
+import { Route as MealsRouteImport } from './routes/meals'
+import { Route as NotesRouteImport } from './routes/notes'
+import { Route as SightsRouteImport } from './routes/sights'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChecklistsRoute = ChecklistsRouteImport.update({
+  id: '/checklists',
+  path: '/checklists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ItineraryRoute = ItineraryRouteImport.update({
+  id: '/itinerary',
+  path: '/itinerary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MealsRoute = MealsRouteImport.update({
+  id: '/meals',
+  path: '/meals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotesRoute = NotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SightsRoute = SightsRouteImport.update({
+  id: '/sights',
+  path: '/sights',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/checklists': typeof ChecklistsRoute
+  '/itinerary': typeof ItineraryRoute
+  '/meals': typeof MealsRoute
+  '/notes': typeof NotesRoute
+  '/sights': typeof SightsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/checklists': typeof ChecklistsRoute
+  '/itinerary': typeof ItineraryRoute
+  '/meals': typeof MealsRoute
+  '/notes': typeof NotesRoute
+  '/sights': typeof SightsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/checklists': typeof ChecklistsRoute
+  '/itinerary': typeof ItineraryRoute
+  '/meals': typeof MealsRoute
+  '/notes': typeof NotesRoute
+  '/sights': typeof SightsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/checklists' | '/itinerary' | '/meals' | '/notes' | '/sights'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/checklists' | '/itinerary' | '/meals' | '/notes' | '/sights'
+  id:
+    | '__root__'
+    | '/'
+    | '/checklists'
+    | '/itinerary'
+    | '/meals'
+    | '/notes'
+    | '/sights'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChecklistsRoute: typeof ChecklistsRoute
+  ItineraryRoute: typeof ItineraryRoute
+  MealsRoute: typeof MealsRoute
+  NotesRoute: typeof NotesRoute
+  SightsRoute: typeof SightsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checklists': {
+      id: '/checklists'
+      path: '/checklists'
+      fullPath: '/checklists'
+      preLoaderRoute: typeof ChecklistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/itinerary': {
+      id: '/itinerary'
+      path: '/itinerary'
+      fullPath: '/itinerary'
+      preLoaderRoute: typeof ItineraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meals': {
+      id: '/meals'
+      path: '/meals'
+      fullPath: '/meals'
+      preLoaderRoute: typeof MealsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notes': {
+      id: '/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof NotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sights': {
+      id: '/sights'
+      path: '/sights'
+      fullPath: '/sights'
+      preLoaderRoute: typeof SightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChecklistsRoute: ChecklistsRoute,
+  ItineraryRoute: ItineraryRoute,
+  MealsRoute: MealsRoute,
+  NotesRoute: NotesRoute,
+  SightsRoute: SightsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
