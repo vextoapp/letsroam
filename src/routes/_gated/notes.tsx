@@ -6,7 +6,7 @@ import { useCrew } from "@/lib/crew-context";
 import { useAddNote, useDeleteNote, useNotes } from "@/lib/trip-state";
 import { Textarea } from "@/components/ui/textarea";
 
-export const Route = createFileRoute("/notes")({
+export const Route = createFileRoute("/_gated/notes")({
   head: () => ({
     meta: [
       { title: "Crew Notes Wall | Twelve Apostles Boy Trip" },

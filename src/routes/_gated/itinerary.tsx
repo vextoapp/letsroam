@@ -8,7 +8,7 @@ import { useCheckMap } from "@/components/CheckItem";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/itinerary")({
+export const Route = createFileRoute("/_gated/itinerary")({
   head: () => ({
     meta: [
       { title: "Weekend Itinerary | Canberra → Twelve Apostles" },

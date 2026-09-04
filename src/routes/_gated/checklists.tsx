@@ -14,7 +14,7 @@ import { CheckItem, ProgressBar, countDone, useCheckMap } from "@/components/Che
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 
-export const Route = createFileRoute("/checklists")({
+export const Route = createFileRoute("/_gated/checklists")({
   head: () => ({
     meta: [
       { title: "Gear, Groceries & Packing Checklists | Boy Trip HQ" },

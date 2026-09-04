@@ -19,7 +19,7 @@ import { CheckItem, ProgressBar, countDone, useCheckMap } from "@/components/Che
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_gated/")({
   head: () => ({
     meta: [
       { title: "Boy Trip: Canberra → Twelve Apostles | Sep 2026" },
