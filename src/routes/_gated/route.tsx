@@ -1,11 +1,14 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { CrewProvider } from "@/lib/crew-context";
 import { CrewGate } from "@/components/CrewGate";
 import { AppShell } from "@/components/AppShell";
-import { requireUnlocked } from "@/lib/gate.functions";
+import { getGateStatus } from "@/lib/gate.functions";
 
 export const Route = createFileRoute("/_gated")({
-  beforeLoad: () => requireUnlocked(),
+  beforeLoad: async () => {
+    const { unlocked } = await getGateStatus();
+    if (!unlocked) throw redirect({ to: "/unlock" });
+  },
   component: GatedLayout,
 });
 
