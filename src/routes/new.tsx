@@ -9,6 +9,7 @@ import { saveTrip } from "@/lib/trip-client";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/new")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Plan a trip | Roam Vibe Builder" },

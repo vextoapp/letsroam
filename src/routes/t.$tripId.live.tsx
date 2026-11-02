@@ -11,7 +11,7 @@ import { tripQueryKey, uid } from "@/lib/trip-client";
 import { KIND_EMOJI, mapsUrl } from "@/lib/plan-schema";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/t/$tripId/live")({ component: Live });
+export const Route = createFileRoute("/t/$tripId/live")({ staticData: { sitemap: false }, component: Live });
 
 function localNow() {
   const d = new Date();

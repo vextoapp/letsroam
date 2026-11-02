@@ -10,6 +10,7 @@ import hero from "@/assets/twelve-apostles-hero.jpg";
 import { forgetTrip, getSavedTrips, type SavedTrip } from "@/lib/trip-client";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Roam | AI group trip planner that plans the whole trip" },

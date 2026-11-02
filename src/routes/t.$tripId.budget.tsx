@@ -7,7 +7,7 @@ import { money, uid } from "@/lib/trip-client";
 import { settleUp } from "@/lib/settle";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/t/$tripId/budget")({ component: Budget });
+export const Route = createFileRoute("/t/$tripId/budget")({ staticData: { sitemap: false }, component: Budget });
 
 const CATS = ["Fuel", "Food", "Groceries", "Stay", "Activities", "Other"];
 

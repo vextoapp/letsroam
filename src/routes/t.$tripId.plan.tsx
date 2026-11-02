@@ -11,7 +11,7 @@ import { tripQueryKey, money } from "@/lib/trip-client";
 import { KIND_EMOJI, mapsUrl, newId, type Plan, type Stop } from "@/lib/plan-schema";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/t/$tripId/plan")({ component: PlanPage });
+export const Route = createFileRoute("/t/$tripId/plan")({ staticData: { sitemap: false }, component: PlanPage });
 
 
 const REMIXES = ["Make it cheaper", "More chill", "More adventure", "Swap in a hidden gem", "Rainy-day version"];

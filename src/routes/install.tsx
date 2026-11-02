@@ -4,6 +4,7 @@ import { CheckCircle2, Download, Monitor, Smartphone, WifiOff } from "lucide-rea
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const Route = createFileRoute("/install")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Install Roam | Put your trip planner on your home screen" },

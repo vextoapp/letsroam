@@ -5,7 +5,7 @@ import { Card, CheckItem, ProgressBar, SectionTitle, useCheckMap } from "@/compo
 import { useTripCtx } from "@/lib/trip-context";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/t/$tripId/food")({ component: Food });
+export const Route = createFileRoute("/t/$tripId/food")({ staticData: { sitemap: false }, component: Food });
 
 function Food() {
   const { plan } = useTripCtx();
