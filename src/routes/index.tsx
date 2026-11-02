@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Compass, Route, MapPin, Trash2, ArrowRight, Eye, Lock, Share2, SlidersHorizontal, Users, Radio, BookOpen, WifiOff, Wallet } from "lucide-react";
+import { Compass, Route as RouteIcon, MapPin, Trash2, ArrowRight, Eye, Lock, Share2, SlidersHorizontal, Users, Radio, BookOpen, WifiOff, Wallet } from "lucide-react";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
 
 const STEPS = [
   [SlidersHorizontal, "Tell us the vibe", "Where, when, who's coming and how wild it should get."],
-  [Route, "Get the whole plan", "Days, stops, meals, groceries, packing and roles — in about a minute."],
+  [RouteIcon, "Get the whole plan", "Days, stops, meals, groceries, packing and roles — in about a minute."],
   [Share2, "Share & go", "Send the link and code to the crew. Tick, vote and track spend together."],
 ] as const;
 

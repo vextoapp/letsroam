@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BookOpen, Eye, Radio, Share2, SlidersHorizontal, UserPlus, Wallet, Route, Shuffle, Compass } from "lucide-react";
+import { BookOpen, Eye, Radio, Share2, SlidersHorizontal, UserPlus, Wallet, Route as RouteIcon, Shuffle, Compass } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { DEMO_TRIP_ID } from "@/lib/demo";
 
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/how-it-works")({
 
 const STEPS = [
   [SlidersHorizontal, "Tell us the vibe", "Answer a few quick cards: where you're going, dates, who's coming, budget, diet, transport and stay. Pick a vibe like Chill, Foodie or Chaos Mode and tune the pace."],
-  [Route, "Get the whole plan", "In about a minute Roam drafts day-by-day stops, sights, meals with recipes, a grocery list, packing, a fun role for every mate, polls and reminders."],
+  [RouteIcon, "Get the whole plan", "In about a minute Roam drafts day-by-day stops, sights, meals with recipes, a grocery list, packing, a fun role for every mate, polls and reminders."],
   [Share2, "Share the link and code", "Every trip has a link and a 6-character code. Drop both in the group chat — no accounts, no sign-up."],
   [UserPlus, "Join and pick your name", "Friends open the link, enter the code and choose who they are. Their ticks and votes show up for everyone."],
   [Shuffle, "Edit and remix together", "Change, reorder or delete any stop. Tap Remix to have the AI rewrite a single day, or rebalance chores so it's fair."],
