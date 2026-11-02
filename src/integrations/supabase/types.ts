@@ -294,7 +294,9 @@ export type Database = {
           brief: Json
           code_hash: string
           created_at: string
+          creator_hash: string | null
           id: string
+          is_demo: boolean
           plan: Json | null
           title: string
           updated_at: string
@@ -303,7 +305,9 @@ export type Database = {
           brief?: Json
           code_hash: string
           created_at?: string
+          creator_hash?: string | null
           id: string
+          is_demo?: boolean
           plan?: Json | null
           title?: string
           updated_at?: string
@@ -312,7 +316,9 @@ export type Database = {
           brief?: Json
           code_hash?: string
           created_at?: string
+          creator_hash?: string | null
           id?: string
+          is_demo?: boolean
           plan?: Json | null
           title?: string
           updated_at?: string
