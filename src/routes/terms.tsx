@@ -9,7 +9,9 @@ export const Route = createFileRoute("/terms")({
       { property: "og:title", content: "Terms of use | Roam" },
       { property: "og:description", content: "Short, plain terms for the Roam group trip planner." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
+      { name: "twitter:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
     ],
   }),
   component: () => (
