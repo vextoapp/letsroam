@@ -14,6 +14,7 @@ export const Route = createFileRoute("/privacy")({
   }),
   component: () => (
     <LegalPage title="Privacy" updated="November 2026">
+      <section><h2>Who we are</h2><p>Roam is made by <a href="https://vexto.app" target="_blank" rel="noopener" className="text-primary underline">Vexto Apps</a>, a small studio building simple, privacy-first apps. Roam has no ads and no trackers.</p></section>
       <section><h2>No accounts</h2><p>Roam doesn't ask for your name, email or password. You pick a display name inside each trip, and that's it.</p></section>
       <section><h2>What we store</h2><p>For each trip: the plan, and what the crew adds to it — ticks, votes, notes and spending. To limit abuse we keep a scrambled (hashed) version of the creator's internet address, never the address itself.</p></section>
       <section><h2>Who can see a trip</h2><p>Only people with the trip link and its 6-character code. Anyone with both can view and edit, so share them only with your crew.</p></section>

@@ -42,6 +42,7 @@ const FAQ = [
   ["Do we need accounts?", "No. Each trip has a link and a 6-character code. Your crew joins with both and picks their name."],
   ["How private is my trip?", "Only people with the link and code can open it. Anyone with both can edit, so share them only with your crew."],
   ["Does it work offline?", "Yes. Install Roam on your phone and open your trip once — it keeps working without signal and syncs when you're back online."],
+  ["Who makes Roam?", "Vexto Apps (vexto.app), a small studio building simple, privacy-first apps."],
   ["How accurate is the AI plan?", "It's a strong first draft. Check opening hours, bookings and road conditions, and edit anything that doesn't fit."],
 ] as const;
 
@@ -93,7 +94,7 @@ function Home() {
               <Eye className="h-5 w-5" /> See a sample trip
             </Link>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">Free · No sign-up · Works offline</p>
+          <p className="mt-4 text-sm text-muted-foreground">Free · No sign-up · No tracking · Works offline</p>
         </div>
       </section>
 
