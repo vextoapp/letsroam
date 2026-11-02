@@ -15,3 +15,10 @@ describe("trip code input", () => {
   it("uppercases and strips spaces and dashes", () => expect(normaliseCode(" ab-c 23x ")).toBe("ABC23X"));
   it("caps at 6 characters", () => expect(normaliseCode("ABCDEFGH")).toBe("ABCDEF"));
 });
+
+import { parseUserKey } from "./ai-key";
+describe("own AI key providers", () => {
+  it("accepts DeepSeek", () => expect(parseUserKey({ provider: "deepseek", key: "sk-12345678" })?.provider).toBe("deepseek"));
+  it("accepts Groq", () => expect(parseUserKey({ provider: "groq", key: "gsk_12345678" })?.provider).toBe("groq"));
+  it("rejects unknown providers", () => expect(parseUserKey({ provider: "perplexity", key: "pplx-12345678" })).toBeUndefined());
+});
