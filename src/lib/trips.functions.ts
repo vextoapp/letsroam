@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import type { Day, Plan, TripBrief } from "./plan-schema";
 import { parseUserKey, type UserAiKey } from "./ai-key";
 
-type AiIn = { aiKey?: UserAiKey; deviceId?: string };
+type AiIn = { aiKey?: UserAiKey | undefined; deviceId?: string | undefined };
 
 /** Free remixes are capped per trip per day unless the person brings their own key. */
 async function chargeRemix(tripId: string, aiKey?: UserAiKey) {

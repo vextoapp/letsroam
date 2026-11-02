@@ -1,6 +1,6 @@
 /** Browser-safe helpers for a person's own AI key. Stored only on this device. */
 export type AiProvider = "openai" | "anthropic" | "google" | "openrouter";
-export type UserAiKey = { provider: AiProvider; key: string; model?: string };
+export type UserAiKey = { provider: AiProvider; key: string; model?: string | undefined };
 
 export const PROVIDERS: { id: AiProvider; label: string; getKey: string; placeholder: string; defaultModel: string }[] = [
   { id: "openai", label: "OpenAI", getKey: "https://platform.openai.com/api-keys", placeholder: "sk-…", defaultModel: "gpt-4.1-mini" },
