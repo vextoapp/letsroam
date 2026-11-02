@@ -11,7 +11,7 @@ export type TripOp =
   | { op: "setPlan"; plan: Plan };
 
 export type TripBundle = {
-  trip: { id: string; title: string; brief: TripBrief; plan: Plan | null; updated_at: string };
+  trip: { id: string; title: string; brief: TripBrief; plan: Plan | null; updated_at: string; is_demo: boolean };
   checks: { item_key: string; done_by: string; done_at: string }[];
   votes: { poll_id: string; member: string; choice: string }[];
   expenses: { id: string; day_index: number; category: string; label: string; amount_cents: number; paid_by: string; created_at: string }[];
@@ -26,6 +26,11 @@ export const createTrip = createServerFn({ method: "POST" })
     const { planSchema, withIds, tripDays } = await import("./plan-schema");
     const b = data.brief;
     if (!b.members?.length || !b.startDate || !b.endDate) throw new Error("Add the crew and dates first.");
+    const { overTripLimit } = await import("./limits");
+    const creator_hash = await s.callerHash();
+    const since = new Date(Date.now() - 3600_000).toISOString();
+    const { count } = await s.db.from("trips").select("id", { count: "exact", head: true }).eq("creator_hash", creator_hash).gte("created_at", since);
+    if (overTripLimit(count ?? 0)) throw new Error("Whoa, that's a lot of trips! You can plan up to 5 an hour — take a breather and try again soon.");
     const days = tripDays(b);
     const ai = await generateStructured(planSchema, s.PLANNER_INSTRUCTIONS, s.planPrompt(b, days));
     const plan = withIds(ai, b);
@@ -43,6 +48,7 @@ export const createTrip = createServerFn({ method: "POST" })
       title: plan.title,
       brief: b as never,
       plan: plan as never,
+      creator_hash,
     });
     if (error) throw new Error("Couldn't save the trip.");
     await s.grantAccess(id);
@@ -53,20 +59,23 @@ export const joinTrip = createServerFn({ method: "POST" })
   .inputValidator((d: { tripId: string; code: string }) => ({ tripId: String(d.tripId), code: String(d.code ?? "") }))
   .handler(async ({ data }) => {
     const s = await import("./trips.server");
+    const { normaliseCode } = await import("./limits");
     const { data: row } = await s.db.from("trips").select("code_hash").eq("id", data.tripId).maybeSingle();
-    if (!row || row.code_hash !== s.hashCode(data.tripId, data.code)) return { ok: false as const };
+    if (!row || row.code_hash !== s.hashCode(data.tripId, normaliseCode(data.code))) return { ok: false as const };
     await s.grantAccess(data.tripId);
     return { ok: true as const };
   });
 
 export const getTrip = createServerFn({ method: "POST" })
   .inputValidator((d: { tripId: string }) => ({ tripId: String(d.tripId) }))
-  .handler(async ({ data }): Promise<{ locked: true } | { locked: false; bundle: TripBundle }> => {
+  .handler(async ({ data }): Promise<{ locked: true } | { missing: true; locked: false } | { locked: false; missing?: false; bundle: TripBundle }> => {
     const s = await import("./trips.server");
-    if (!(await s.hasAccess(data.tripId))) return { locked: true };
     const id = data.tripId;
+    const { data: head } = await s.db.from("trips").select("is_demo").eq("id", id).maybeSingle();
+    if (!head) return { missing: true, locked: false };
+    if (!head.is_demo && !(await s.hasAccess(id))) return { locked: true };
     const [t, c, v, e, n] = await Promise.all([
-      s.db.from("trips").select("id,title,brief,plan,updated_at").eq("id", id).maybeSingle(),
+      s.db.from("trips").select("id,title,brief,plan,updated_at,is_demo").eq("id", id).maybeSingle(),
       s.db.from("trip_checks").select("item_key,done_by,done_at").eq("trip_id", id),
       s.db.from("trip_votes").select("poll_id,member,choice").eq("trip_id", id),
       s.db.from("trip_expenses").select("id,day_index,category,label,amount_cents,paid_by,created_at").eq("trip_id", id).order("created_at", { ascending: false }),
@@ -157,5 +166,14 @@ export const rebalanceRoles = createServerFn({ method: "POST" })
     );
     plan.roles = ai.roles.map((r) => ({ ...r, id: Math.random().toString(36).slice(2, 10) }));
     await s.db.from("trips").update({ plan: plan as never, updated_at: new Date().toISOString() }).eq("id", data.tripId);
+    return { ok: true };
+  });
+
+export const forgetTripOnServer = createServerFn({ method: "POST" })
+  .inputValidator((d: { tripId: string }) => ({ tripId: String(d.tripId) }))
+  .handler(async ({ data }) => {
+    const s = await import("./trips.server");
+    await s.requireAccess(data.tripId);
+    await s.db.from("trips").delete().eq("id", data.tripId);
     return { ok: true };
   });
