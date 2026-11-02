@@ -1,0 +1,16 @@
+{
+  "name": "Roam — AI group trip planner",
+  "short_name": "Roam",
+  "description": "Pick a vibe and Roam plans the whole group trip. Works offline.",
+  "start_url": "/",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f1a2e",
+  "theme_color": "#0f1a2e",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
