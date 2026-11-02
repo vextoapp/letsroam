@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Compass, Sparkles } from "lucide-react";
+import { Compass } from "lucide-react";
 import { DEMO_TRIP_ID } from "@/lib/demo";
 
 export function SiteHeader({ showMyTrips = false }: { showMyTrips?: boolean }) {
@@ -17,7 +17,7 @@ export function SiteHeader({ showMyTrips = false }: { showMyTrips?: boolean }) {
           {showMyTrips && <a href="/#my-trips" className="hover:text-foreground">My trips</a>}
         </div>
         <Link to="/new" className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground md:ml-0">
-          <Sparkles className="h-4 w-4" /> Plan a trip
+          <Compass className="h-4 w-4" /> Plan a trip
         </Link>
       </nav>
     </header>
