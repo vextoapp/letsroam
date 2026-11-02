@@ -18,6 +18,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Pick a vibe, add your crew, and get a complete group trip plan in a minute." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
+      { name: "twitter:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
     ],
   }),
   component: Home,
