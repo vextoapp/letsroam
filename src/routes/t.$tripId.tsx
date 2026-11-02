@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Home, Route as RouteIcon, Radio, UtensilsCrossed, ListChecks, Wallet, BookOpen, WifiOff, KeyRound } from "lucide-react";
 import { joinTrip } from "@/lib/trips.functions";
-import { saveTrip, tripQueryKey, useMe, useTrip, useTripOps } from "@/lib/trip-client";
+import { saveTrip, tripQueryKey, type TripState, useMe, useTrip, useTripOps } from "@/lib/trip-client";
 import { TripContext } from "@/lib/trip-context";
 
 export const Route = createFileRoute("/t/$tripId")({
@@ -37,8 +37,8 @@ function TripLayout() {
   const op = useTripOps(tripId);
   const { me, setMe } = useMe(tripId);
 
-  const d = q.data;
-  const ready = d && d.status === "ready" ? d : null;
+  const d: TripState | undefined = q.data;
+  const ready = d?.status === "ready" ? (d as Extract<TripState, { status: "ready" }>) : null;
   useEffect(() => {
     const p = ready?.bundle.trip.plan;
     const b = ready?.bundle.trip.brief;

@@ -70,7 +70,7 @@ export function applyLocal(b: TripBundle, o: TripOp): TripBundle {
 const outboxKey = (id: string) => `roam:outbox:${id}`;
 export const getOutbox = (id: string) => read<TripOp[]>(outboxKey(id), []);
 
-type TripState = { status: "locked" } | { status: "ready"; bundle: TripBundle; offline: boolean };
+export type TripState = { status: "locked" } | { status: "ready"; bundle: TripBundle; offline: boolean };
 
 export function tripQueryKey(id: string) {
   return ["trip", id] as const;

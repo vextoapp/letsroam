@@ -35,7 +35,7 @@ function Live() {
   const nowIdx = live && now ? day.stops.findLastIndex((s) => s.time <= now.time) : -1;
   const nextIdx = day.stops.findIndex((s, i) => i > nowIdx && !done.has(`stop:${s.id}`));
 
-  const nextStop = nextIdx >= 0 ? nextStop : undefined;
+  const nextStop = nextIdx >= 0 ? day.stops[nextIdx] : undefined;
   const rework = useServerFn(reworkDay);
   const qc = useQueryClient();
   const [busy, setBusy] = useState<string | null>(null);
