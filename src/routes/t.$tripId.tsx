@@ -174,7 +174,7 @@ function TripLayout() {
 function Splash({ text, still }: { text: string; still?: boolean }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-6 text-center">
-      <div className={still ? "hidden" : "h-10 w-10"} /><div className="hidden h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      {still ? <span className="text-5xl" aria-hidden>🧭</span> : <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary border-t-transparent" />}
       <p className="text-muted-foreground">{text}</p>
       <Link to="/" className="text-sm text-primary underline">Back to my trips</Link>
     </div>
