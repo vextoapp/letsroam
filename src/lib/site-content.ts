@@ -1,6 +1,6 @@
 /** Shared marketing copy used by the home, How it works and FAQ pages. */
 export const FAQ_SHORT = [
-  ["Is it free?", "Your first AI-planned trip is on us. After that, add your own AI key (OpenAI, Anthropic, Google Gemini or OpenRouter) in Settings and plan as many as you like — you only pay your provider for what you use. Joining, editing and the sample trip are always free."],
+  ["Is it free?", "Your first AI-planned trip is on us. After that, add your own AI key (OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Qwen, Mistral, Grok or Groq) in Settings and plan as many as you like — you only pay your provider for what you use. Joining, editing and the sample trip are always free."],
   ["Do we need accounts?", "No. Each trip has a link and a 6-character code. Your crew joins with both and picks their name."],
   ["How private is my trip?", "Only people with the link and code can open it. Anyone with both can edit, so share them only with your crew."],
   ["Does it work offline?", "Yes. Install Roam on your phone and open your trip once — it keeps working without signal and syncs when you're back online."],

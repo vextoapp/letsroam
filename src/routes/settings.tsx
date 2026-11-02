@@ -12,7 +12,7 @@ export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
       { title: "Settings | Roam" },
-      { name: "description", content: "Add your own OpenAI, Anthropic, Gemini or OpenRouter key to keep planning trips with Roam." },
+      { name: "description", content: "Add your own OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Qwen, Mistral, Grok or Groq key to keep planning trips with Roam." },
       { property: "og:title", content: "Roam settings" },
       { property: "og:description", content: "Bring your own AI key to plan unlimited group trips. It stays on your device." },
       { property: "og:type", content: "website" },
@@ -69,8 +69,17 @@ function SettingsPage() {
           <p className="mt-2 text-sm text-muted-foreground">Your first trip is planned on us. After that, Roam uses your own AI key to plan trips and remix days — you only pay your provider for what you use.</p>
 
           <div className="mt-5 grid grid-cols-2 gap-2">
-            {PROVIDERS.map((x) => (
+            {PROVIDERS.filter((x) => x.featured).map((x) => (
               <button key={x.id} onClick={() => { setProvider(x.id); setSaved(false); }} className={cn("rounded-xl border p-3 text-left text-sm font-semibold", provider === x.id ? "border-primary bg-primary/15" : "border-border hover:border-primary/50")}>
+                {x.label}
+                {x.hint && <span className="block text-xs font-normal text-muted-foreground">{x.hint}</span>}
+              </button>
+            ))}
+          </div>
+          <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">More providers</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {PROVIDERS.filter((x) => !x.featured).map((x) => (
+              <button key={x.id} onClick={() => { setProvider(x.id); setSaved(false); }} className={cn("rounded-full border px-3 py-1.5 text-sm", provider === x.id ? "border-primary bg-primary/15 font-semibold" : "border-border hover:border-primary/50")}>
                 {x.label}
               </button>
             ))}
