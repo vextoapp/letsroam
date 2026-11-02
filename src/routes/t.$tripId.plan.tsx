@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowDown, ArrowUp, MapPin, Pencil, Plus, Sparkles, Trash2, Wand2 } from "lucide-react";
+import { ArrowDown, ArrowUp, MapPin, Pencil, Plus, Shuffle, Trash2 } from "lucide-react";
 import { Card, CheckItem, SectionTitle } from "@/components/CheckItem";
 import { useTripCtx } from "@/lib/trip-context";
 import { reworkDay } from "@/lib/trips.functions";
@@ -65,7 +65,7 @@ function PlanPage() {
       </div>
 
       <Card>
-        <p className="mb-2 flex items-center gap-2 text-sm font-semibold"><Wand2 className="h-4 w-4 text-primary" /> Remix this day with AI</p>
+        <p className="mb-2 flex items-center gap-2 text-sm font-semibold"><Shuffle className="h-4 w-4 text-primary" /> Remix this day with AI</p>
         <div className="flex flex-wrap gap-2">
           {REMIXES.map((r) => (
             <button key={r} disabled={!!busy} onClick={() => void remix(r)} className="rounded-full border border-border px-3 py-1 text-xs disabled:opacity-40">
@@ -75,7 +75,7 @@ function PlanPage() {
         </div>
         <form onSubmit={(e) => { e.preventDefault(); if (custom.trim()) void remix(custom.trim()); }} className="mt-2 flex gap-2">
           <input value={custom} onChange={(e) => setCustom(e.target.value)} placeholder="Or say what you want…" className="min-w-0 flex-1 rounded-lg border border-input bg-background px-3 py-2 text-sm" />
-          <button disabled={!!busy} className="rounded-lg bg-primary px-3 text-primary-foreground disabled:opacity-40" aria-label="Remix"><Sparkles className="h-4 w-4" /></button>
+          <button disabled={!!busy} className="rounded-lg bg-primary px-3 text-primary-foreground disabled:opacity-40" aria-label="Remix"><Shuffle className="h-4 w-4" /></button>
         </form>
         {err && <p role="alert" className="mt-2 text-sm text-destructive">{err}</p>}
       </Card>

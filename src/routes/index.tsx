@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Sparkles, MapPin, Trash2, ArrowRight, Eye, Lock, Wand2, Share2, SlidersHorizontal, Users, Radio, BookOpen, WifiOff, Wallet } from "lucide-react";
+import { Compass, Route as RouteIcon, MapPin, Trash2, ArrowRight, Eye, Lock, Share2, SlidersHorizontal, Users, Radio, BookOpen, WifiOff, Wallet } from "lucide-react";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
 
 const STEPS = [
   [SlidersHorizontal, "Tell us the vibe", "Where, when, who's coming and how wild it should get."],
-  [Wand2, "Get the whole plan", "Days, stops, meals, groceries, packing and roles — in about a minute."],
+  [RouteIcon, "Get the whole plan", "Days, stops, meals, groceries, packing and roles — in about a minute."],
   [Share2, "Share & go", "Send the link and code to the crew. Tick, vote and track spend together."],
 ] as const;
 
@@ -82,7 +82,7 @@ function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/new" className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-4 font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-[1.02]">
-              <Sparkles className="h-5 w-5" /> Plan a new trip
+              <Compass className="h-5 w-5" /> Plan a new trip
             </Link>
             <Link to="/t/$tripId" params={{ tripId: DEMO_TRIP_ID }} className="inline-flex items-center gap-2 rounded-xl border border-border bg-card/70 px-5 py-4 font-semibold backdrop-blur transition-colors hover:border-primary">
               <Eye className="h-5 w-5" /> See a sample trip
@@ -186,7 +186,7 @@ function Home() {
         <section className="rounded-2xl border border-border bg-card p-10 text-center">
           <h2 className="trip-heading text-4xl sm:text-5xl">Your next trip, planned in a minute</h2>
           <Link to="/new" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-4 font-semibold text-primary-foreground">
-            <Sparkles className="h-5 w-5" /> Plan a new trip
+            <Compass className="h-5 w-5" /> Plan a new trip
           </Link>
         </section>
       </main>

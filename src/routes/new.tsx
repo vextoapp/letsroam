@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Sparkles, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Map, X } from "lucide-react";
 import { createTrip } from "@/lib/trips.functions";
 import { VIBES, type TripBrief } from "@/lib/plan-schema";
 import { saveTrip } from "@/lib/trip-client";
@@ -221,7 +221,7 @@ function NewTrip() {
           onClick={() => (last ? void go() : setStep(step + 1))}
           className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary py-4 font-semibold text-primary-foreground disabled:opacity-40"
         >
-          {last ? (<><Sparkles className="h-5 w-5" /> Plan it</>) : (<>Next <ArrowRight className="h-5 w-5" /></>)}
+          {last ? (<><Map className="h-5 w-5" /> Plan it</>) : (<>Next <ArrowRight className="h-5 w-5" /></>)}
         </button>
       </div>
     </div>
