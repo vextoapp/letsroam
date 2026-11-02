@@ -57,8 +57,8 @@ function NewTrip() {
       ok: !!b.from && (b.surprise || !!b.to),
       body: (
         <>
-          <Field label="Starting from"><input className={inputCls} value={b.from} onChange={(e) => set("from", e.target.value)} placeholder="e.g. Canberra" /></Field>
-          <Field label="Heading to"><input className={inputCls} disabled={b.surprise} value={b.surprise ? "🎁 Surprise me" : b.to} onChange={(e) => set("to", e.target.value)} placeholder="e.g. Great Ocean Road" /></Field>
+          <Field label="Starting from"><input className={inputCls} value={b.from} onChange={(e) => set("from", e.target.value)} placeholder="e.g. Canberra" aria-label="Starting from" /></Field>
+          <Field label="Heading to"><input className={inputCls} disabled={b.surprise} value={b.surprise ? "🎁 Surprise me" : b.to} onChange={(e) => set("to", e.target.value)} placeholder="e.g. Great Ocean Road" aria-label="Heading to" /></Field>
           <Toggle on={b.surprise} onClick={() => set("surprise", !b.surprise)}>🎁 Surprise me — let Roam pick</Toggle>
         </>
       ),
@@ -68,8 +68,8 @@ function NewTrip() {
       ok: !!b.startDate && !!b.endDate && b.endDate >= b.startDate,
       body: (
         <div className="grid grid-cols-2 gap-3">
-          <Field label="Leave"><input type="date" className={inputCls} value={b.startDate} onChange={(e) => set("startDate", e.target.value)} /></Field>
-          <Field label="Back"><input type="date" className={inputCls} value={b.endDate} min={b.startDate} onChange={(e) => set("endDate", e.target.value)} /></Field>
+          <Field label="Leave"><input type="date" className={inputCls} aria-label="Leave date" value={b.startDate} onChange={(e) => set("startDate", e.target.value)} /></Field>
+          <Field label="Back"><input type="date" className={inputCls} aria-label="Return date" value={b.endDate} min={b.startDate} onChange={(e) => set("endDate", e.target.value)} /></Field>
         </div>
       ),
     },
@@ -208,10 +208,10 @@ const inputCls = "w-full rounded-lg border border-input bg-card px-3 py-3 outlin
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="block space-y-1.5">
+    <div className="block space-y-1.5" role="group" aria-label={label}>
       <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</span>
       {children}
-    </label>
+    </div>
   );
 }
 
