@@ -9,248 +9,250 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as GatedRouteRouteImport } from './routes/_gated/route'
-import { Route as UnlockRouteImport } from './routes/unlock'
-import { Route as GatedIndexRouteImport } from './routes/_gated/index'
-import { Route as GatedBudgetRouteImport } from './routes/_gated/budget'
-import { Route as GatedChecklistsRouteImport } from './routes/_gated/checklists'
-import { Route as GatedItineraryRouteImport } from './routes/_gated/itinerary'
-import { Route as GatedMealsRouteImport } from './routes/_gated/meals'
-import { Route as GatedNotesRouteImport } from './routes/_gated/notes'
-import { Route as GatedShopRouteImport } from './routes/_gated/shop'
-import { Route as GatedSightsRouteImport } from './routes/_gated/sights'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as NewRouteImport } from './routes/new'
+import { Route as TTripIdRouteImport } from './routes/t.$tripId'
+import { Route as TTripIdIndexRouteImport } from './routes/t.$tripId.index'
+import { Route as TTripIdBudgetRouteImport } from './routes/t.$tripId.budget'
+import { Route as TTripIdFoodRouteImport } from './routes/t.$tripId.food'
+import { Route as TTripIdListsRouteImport } from './routes/t.$tripId.lists'
+import { Route as TTripIdLiveRouteImport } from './routes/t.$tripId.live'
+import { Route as TTripIdPlanRouteImport } from './routes/t.$tripId.plan'
+import { Route as TTripIdRecapRouteImport } from './routes/t.$tripId.recap'
 
-const GatedRouteRoute = GatedRouteRouteImport.update({
-  id: '/_gated',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const UnlockRoute = UnlockRouteImport.update({
-  id: '/unlock',
-  path: '/unlock',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GatedIndexRoute = GatedIndexRouteImport.update({
+const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => GatedRouteRoute,
+  getParentRoute: () => rootRouteImport,
 } as any)
-const GatedBudgetRoute = GatedBudgetRouteImport.update({
+const NewRoute = NewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TTripIdRoute = TTripIdRouteImport.update({
+  id: '/t/$tripId',
+  path: '/t/$tripId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TTripIdIndexRoute = TTripIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TTripIdRoute,
+} as any)
+const TTripIdBudgetRoute = TTripIdBudgetRouteImport.update({
   id: '/budget',
   path: '/budget',
-  getParentRoute: () => GatedRouteRoute,
+  getParentRoute: () => TTripIdRoute,
 } as any)
-const GatedChecklistsRoute = GatedChecklistsRouteImport.update({
-  id: '/checklists',
-  path: '/checklists',
-  getParentRoute: () => GatedRouteRoute,
+const TTripIdFoodRoute = TTripIdFoodRouteImport.update({
+  id: '/food',
+  path: '/food',
+  getParentRoute: () => TTripIdRoute,
 } as any)
-const GatedItineraryRoute = GatedItineraryRouteImport.update({
-  id: '/itinerary',
-  path: '/itinerary',
-  getParentRoute: () => GatedRouteRoute,
+const TTripIdListsRoute = TTripIdListsRouteImport.update({
+  id: '/lists',
+  path: '/lists',
+  getParentRoute: () => TTripIdRoute,
 } as any)
-const GatedMealsRoute = GatedMealsRouteImport.update({
-  id: '/meals',
-  path: '/meals',
-  getParentRoute: () => GatedRouteRoute,
+const TTripIdLiveRoute = TTripIdLiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => TTripIdRoute,
 } as any)
-const GatedNotesRoute = GatedNotesRouteImport.update({
-  id: '/notes',
-  path: '/notes',
-  getParentRoute: () => GatedRouteRoute,
+const TTripIdPlanRoute = TTripIdPlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
+  getParentRoute: () => TTripIdRoute,
 } as any)
-const GatedShopRoute = GatedShopRouteImport.update({
-  id: '/shop',
-  path: '/shop',
-  getParentRoute: () => GatedRouteRoute,
-} as any)
-const GatedSightsRoute = GatedSightsRouteImport.update({
-  id: '/sights',
-  path: '/sights',
-  getParentRoute: () => GatedRouteRoute,
+const TTripIdRecapRoute = TTripIdRecapRouteImport.update({
+  id: '/recap',
+  path: '/recap',
+  getParentRoute: () => TTripIdRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof GatedIndexRoute
-  '/unlock': typeof UnlockRoute
-  '/budget': typeof GatedBudgetRoute
-  '/checklists': typeof GatedChecklistsRoute
-  '/itinerary': typeof GatedItineraryRoute
-  '/meals': typeof GatedMealsRoute
-  '/notes': typeof GatedNotesRoute
-  '/shop': typeof GatedShopRoute
-  '/sights': typeof GatedSightsRoute
+  '/': typeof IndexRoute
+  '/new': typeof NewRoute
+  '/t/$tripId': typeof TTripIdRouteWithChildren
+  '/t/$tripId/budget': typeof TTripIdBudgetRoute
+  '/t/$tripId/food': typeof TTripIdFoodRoute
+  '/t/$tripId/lists': typeof TTripIdListsRoute
+  '/t/$tripId/live': typeof TTripIdLiveRoute
+  '/t/$tripId/plan': typeof TTripIdPlanRoute
+  '/t/$tripId/recap': typeof TTripIdRecapRoute
+  '/t/$tripId/': typeof TTripIdIndexRoute
 }
 export interface FileRoutesByTo {
-  '/unlock': typeof UnlockRoute
-  '/budget': typeof GatedBudgetRoute
-  '/checklists': typeof GatedChecklistsRoute
-  '/itinerary': typeof GatedItineraryRoute
-  '/meals': typeof GatedMealsRoute
-  '/notes': typeof GatedNotesRoute
-  '/shop': typeof GatedShopRoute
-  '/sights': typeof GatedSightsRoute
-  '/': typeof GatedIndexRoute
+  '/': typeof IndexRoute
+  '/new': typeof NewRoute
+  '/t/$tripId/budget': typeof TTripIdBudgetRoute
+  '/t/$tripId/food': typeof TTripIdFoodRoute
+  '/t/$tripId/lists': typeof TTripIdListsRoute
+  '/t/$tripId/live': typeof TTripIdLiveRoute
+  '/t/$tripId/plan': typeof TTripIdPlanRoute
+  '/t/$tripId/recap': typeof TTripIdRecapRoute
+  '/t/$tripId': typeof TTripIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/_gated': typeof GatedRouteRouteWithChildren
-  '/unlock': typeof UnlockRoute
-  '/_gated/budget': typeof GatedBudgetRoute
-  '/_gated/checklists': typeof GatedChecklistsRoute
-  '/_gated/itinerary': typeof GatedItineraryRoute
-  '/_gated/meals': typeof GatedMealsRoute
-  '/_gated/notes': typeof GatedNotesRoute
-  '/_gated/shop': typeof GatedShopRoute
-  '/_gated/sights': typeof GatedSightsRoute
-  '/_gated/': typeof GatedIndexRoute
+  '/': typeof IndexRoute
+  '/new': typeof NewRoute
+  '/t/$tripId': typeof TTripIdRouteWithChildren
+  '/t/$tripId/budget': typeof TTripIdBudgetRoute
+  '/t/$tripId/food': typeof TTripIdFoodRoute
+  '/t/$tripId/lists': typeof TTripIdListsRoute
+  '/t/$tripId/live': typeof TTripIdLiveRoute
+  '/t/$tripId/plan': typeof TTripIdPlanRoute
+  '/t/$tripId/recap': typeof TTripIdRecapRoute
+  '/t/$tripId/': typeof TTripIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/unlock'
-    | '/budget'
-    | '/checklists'
-    | '/itinerary'
-    | '/meals'
-    | '/notes'
-    | '/shop'
-    | '/sights'
+    | '/new'
+    | '/t/$tripId'
+    | '/t/$tripId/budget'
+    | '/t/$tripId/food'
+    | '/t/$tripId/lists'
+    | '/t/$tripId/live'
+    | '/t/$tripId/plan'
+    | '/t/$tripId/recap'
+    | '/t/$tripId/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/unlock'
-    | '/budget'
-    | '/checklists'
-    | '/itinerary'
-    | '/meals'
-    | '/notes'
-    | '/shop'
-    | '/sights'
     | '/'
+    | '/new'
+    | '/t/$tripId/budget'
+    | '/t/$tripId/food'
+    | '/t/$tripId/lists'
+    | '/t/$tripId/live'
+    | '/t/$tripId/plan'
+    | '/t/$tripId/recap'
+    | '/t/$tripId'
   id:
     | '__root__'
-    | '/_gated'
-    | '/unlock'
-    | '/_gated/budget'
-    | '/_gated/checklists'
-    | '/_gated/itinerary'
-    | '/_gated/meals'
-    | '/_gated/notes'
-    | '/_gated/shop'
-    | '/_gated/sights'
-    | '/_gated/'
+    | '/'
+    | '/new'
+    | '/t/$tripId'
+    | '/t/$tripId/budget'
+    | '/t/$tripId/food'
+    | '/t/$tripId/lists'
+    | '/t/$tripId/live'
+    | '/t/$tripId/plan'
+    | '/t/$tripId/recap'
+    | '/t/$tripId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  GatedRouteRoute: typeof GatedRouteRouteWithChildren
-  UnlockRoute: typeof UnlockRoute
+  IndexRoute: typeof IndexRoute
+  NewRoute: typeof NewRoute
+  TTripIdRoute: typeof TTripIdRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/_gated': {
-      id: '/_gated'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof GatedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/unlock': {
-      id: '/unlock'
-      path: '/unlock'
-      fullPath: '/unlock'
-      preLoaderRoute: typeof UnlockRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_gated/': {
-      id: '/_gated/'
+    '/': {
+      id: '/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof GatedIndexRouteImport
-      parentRoute: typeof GatedRouteRoute
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/_gated/budget': {
-      id: '/_gated/budget'
+    '/new': {
+      id: '/new'
+      path: '/new'
+      fullPath: '/new'
+      preLoaderRoute: typeof NewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/t/$tripId': {
+      id: '/t/$tripId'
+      path: '/t/$tripId'
+      fullPath: '/t/$tripId'
+      preLoaderRoute: typeof TTripIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/t/$tripId/': {
+      id: '/t/$tripId/'
+      path: '/'
+      fullPath: '/t/$tripId/'
+      preLoaderRoute: typeof TTripIdIndexRouteImport
+      parentRoute: typeof TTripIdRoute
+    }
+    '/t/$tripId/budget': {
+      id: '/t/$tripId/budget'
       path: '/budget'
-      fullPath: '/budget'
-      preLoaderRoute: typeof GatedBudgetRouteImport
-      parentRoute: typeof GatedRouteRoute
+      fullPath: '/t/$tripId/budget'
+      preLoaderRoute: typeof TTripIdBudgetRouteImport
+      parentRoute: typeof TTripIdRoute
     }
-    '/_gated/checklists': {
-      id: '/_gated/checklists'
-      path: '/checklists'
-      fullPath: '/checklists'
-      preLoaderRoute: typeof GatedChecklistsRouteImport
-      parentRoute: typeof GatedRouteRoute
+    '/t/$tripId/food': {
+      id: '/t/$tripId/food'
+      path: '/food'
+      fullPath: '/t/$tripId/food'
+      preLoaderRoute: typeof TTripIdFoodRouteImport
+      parentRoute: typeof TTripIdRoute
     }
-    '/_gated/itinerary': {
-      id: '/_gated/itinerary'
-      path: '/itinerary'
-      fullPath: '/itinerary'
-      preLoaderRoute: typeof GatedItineraryRouteImport
-      parentRoute: typeof GatedRouteRoute
+    '/t/$tripId/lists': {
+      id: '/t/$tripId/lists'
+      path: '/lists'
+      fullPath: '/t/$tripId/lists'
+      preLoaderRoute: typeof TTripIdListsRouteImport
+      parentRoute: typeof TTripIdRoute
     }
-    '/_gated/meals': {
-      id: '/_gated/meals'
-      path: '/meals'
-      fullPath: '/meals'
-      preLoaderRoute: typeof GatedMealsRouteImport
-      parentRoute: typeof GatedRouteRoute
+    '/t/$tripId/live': {
+      id: '/t/$tripId/live'
+      path: '/live'
+      fullPath: '/t/$tripId/live'
+      preLoaderRoute: typeof TTripIdLiveRouteImport
+      parentRoute: typeof TTripIdRoute
     }
-    '/_gated/notes': {
-      id: '/_gated/notes'
-      path: '/notes'
-      fullPath: '/notes'
-      preLoaderRoute: typeof GatedNotesRouteImport
-      parentRoute: typeof GatedRouteRoute
+    '/t/$tripId/plan': {
+      id: '/t/$tripId/plan'
+      path: '/plan'
+      fullPath: '/t/$tripId/plan'
+      preLoaderRoute: typeof TTripIdPlanRouteImport
+      parentRoute: typeof TTripIdRoute
     }
-    '/_gated/shop': {
-      id: '/_gated/shop'
-      path: '/shop'
-      fullPath: '/shop'
-      preLoaderRoute: typeof GatedShopRouteImport
-      parentRoute: typeof GatedRouteRoute
-    }
-    '/_gated/sights': {
-      id: '/_gated/sights'
-      path: '/sights'
-      fullPath: '/sights'
-      preLoaderRoute: typeof GatedSightsRouteImport
-      parentRoute: typeof GatedRouteRoute
+    '/t/$tripId/recap': {
+      id: '/t/$tripId/recap'
+      path: '/recap'
+      fullPath: '/t/$tripId/recap'
+      preLoaderRoute: typeof TTripIdRecapRouteImport
+      parentRoute: typeof TTripIdRoute
     }
   }
 }
 
-interface GatedRouteRouteChildren {
-  GatedBudgetRoute: typeof GatedBudgetRoute
-  GatedChecklistsRoute: typeof GatedChecklistsRoute
-  GatedItineraryRoute: typeof GatedItineraryRoute
-  GatedMealsRoute: typeof GatedMealsRoute
-  GatedNotesRoute: typeof GatedNotesRoute
-  GatedShopRoute: typeof GatedShopRoute
-  GatedSightsRoute: typeof GatedSightsRoute
-  GatedIndexRoute: typeof GatedIndexRoute
+interface TTripIdRouteChildren {
+  TTripIdBudgetRoute: typeof TTripIdBudgetRoute
+  TTripIdFoodRoute: typeof TTripIdFoodRoute
+  TTripIdListsRoute: typeof TTripIdListsRoute
+  TTripIdLiveRoute: typeof TTripIdLiveRoute
+  TTripIdPlanRoute: typeof TTripIdPlanRoute
+  TTripIdRecapRoute: typeof TTripIdRecapRoute
+  TTripIdIndexRoute: typeof TTripIdIndexRoute
 }
 
-const GatedRouteRouteChildren: GatedRouteRouteChildren = {
-  GatedBudgetRoute: GatedBudgetRoute,
-  GatedChecklistsRoute: GatedChecklistsRoute,
-  GatedItineraryRoute: GatedItineraryRoute,
-  GatedMealsRoute: GatedMealsRoute,
-  GatedNotesRoute: GatedNotesRoute,
-  GatedShopRoute: GatedShopRoute,
-  GatedSightsRoute: GatedSightsRoute,
-  GatedIndexRoute: GatedIndexRoute,
+const TTripIdRouteChildren: TTripIdRouteChildren = {
+  TTripIdBudgetRoute: TTripIdBudgetRoute,
+  TTripIdFoodRoute: TTripIdFoodRoute,
+  TTripIdListsRoute: TTripIdListsRoute,
+  TTripIdLiveRoute: TTripIdLiveRoute,
+  TTripIdPlanRoute: TTripIdPlanRoute,
+  TTripIdRecapRoute: TTripIdRecapRoute,
+  TTripIdIndexRoute: TTripIdIndexRoute,
 }
 
-const GatedRouteRouteWithChildren = GatedRouteRoute._addFileChildren(
-  GatedRouteRouteChildren,
-)
+const TTripIdRouteWithChildren =
+  TTripIdRoute._addFileChildren(TTripIdRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  GatedRouteRoute: GatedRouteRouteWithChildren,
-  UnlockRoute: UnlockRoute,
+  IndexRoute: IndexRoute,
+  NewRoute: NewRoute,
+  TTripIdRoute: TTripIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
