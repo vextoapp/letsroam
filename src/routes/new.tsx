@@ -198,7 +198,7 @@ function NewTrip() {
         key={step}
         className="mt-6 space-y-4 animate-in fade-in slide-in-from-right-4"
         onKeyDown={(e) => {
-          if (e.key === "Enter" && !(e.target instanceof HTMLTextAreaElement) && !(e.target as HTMLElement).dataset.enterOwn && cur.ok && !last) {
+          if (e.key === "Enter" && !(e.target instanceof HTMLTextAreaElement) && !(e.target as HTMLElement).dataset["enterOwn"] && cur.ok && !last) {
             e.preventDefault();
             setStep(step + 1);
           }
