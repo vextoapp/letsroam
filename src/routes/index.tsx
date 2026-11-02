@@ -1,6 +1,8 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Sparkles, MapPin, Trash2, ArrowRight } from "lucide-react";
+import { Sparkles, MapPin, Trash2, ArrowRight, Eye, Lock } from "lucide-react";
+import { InstallPrompt } from "@/components/InstallPrompt";
+import { DEMO_TRIP_ID } from "@/lib/demo";
 import hero from "@/assets/twelve-apostles-hero.jpg";
 import { forgetTrip, getSavedTrips, type SavedTrip } from "@/lib/trip-client";
 
@@ -48,10 +50,29 @@ function Home() {
           <Link to="/new" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-4 font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-[1.02]">
             <Sparkles className="h-5 w-5" /> Plan a new trip
           </Link>
+          <Link to="/t/$tripId" params={{ tripId: DEMO_TRIP_ID }} className="ml-3 mt-8 inline-flex items-center gap-2 rounded-xl border border-border bg-card/70 px-5 py-4 font-semibold backdrop-blur transition-colors hover:border-primary">
+            <Eye className="h-5 w-5" /> See a sample trip
+          </Link>
         </div>
       </section>
 
       <div className="mx-auto max-w-3xl space-y-8 px-5 pb-16">
+        <InstallPrompt />
+        <section aria-label="How it works" className="grid gap-3 sm:grid-cols-3">
+          {[
+            ["1", "Tell us the vibe", "Where, when, who's coming and how wild it should get."],
+            ["2", "Get the whole plan", "Days, stops, meals, groceries, packing and roles — in about a minute."],
+            ["3", "Share & go", "Send the link and code to the crew. Tick, vote and track spend together."],
+          ].map(([n, t, d]) => (
+            <div key={n} className="flex gap-3">
+              <span className="trip-heading text-4xl text-primary">{n}</span>
+              <div>
+                <h3 className="font-semibold">{t}</h3>
+                <p className="text-sm text-muted-foreground">{d}</p>
+              </div>
+            </div>
+          ))}
+        </section>
         <section>
           <h2 className="trip-heading text-3xl">Your trips</h2>
           {trips.length === 0 ? (
@@ -106,6 +127,14 @@ function Home() {
             </div>
           ))}
         </section>
+
+        <footer className="space-y-2 border-t border-border pt-6 text-xs text-muted-foreground">
+          <p className="flex items-start gap-2">
+            <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            No accounts needed. Each trip is private to people with its link and 6-character code — anyone with both can see and edit it, so only share it with your crew.
+          </p>
+          <p>Roam plans with AI — double-check opening hours, bookings and road conditions before you go.</p>
+        </footer>
       </div>
     </div>
   );

@@ -43,7 +43,7 @@ export function ProgressBar({ done, total }: { done: number; total: number }) {
   );
 }
 
-export function Card({ children, className }: { children: React.ReactNode; className?: string }) {
+export function Card({ children, className }: { children: React.ReactNode; className?: string | undefined }) {
   return <div className={cn("rounded-xl border border-border bg-card p-4", className)}>{children}</div>;
 }
 

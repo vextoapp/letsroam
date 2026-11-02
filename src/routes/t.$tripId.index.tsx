@@ -73,7 +73,7 @@ function Overview() {
         </Card>
       )}
 
-      <Card>
+      <Card className={bundle.trip.is_demo ? "hidden" : undefined}>
         <SectionTitle kicker="Invite the crew">Share the trip</SectionTitle>
         {code ? (
           <p className="text-sm">
