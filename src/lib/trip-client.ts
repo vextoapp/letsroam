@@ -70,7 +70,7 @@ export function applyLocal(b: TripBundle, o: TripOp): TripBundle {
 const outboxKey = (id: string) => `roam:outbox:${id}`;
 export const getOutbox = (id: string) => read<TripOp[]>(outboxKey(id), []);
 
-export type TripState = { status: "locked" } | { status: "ready"; bundle: TripBundle; offline: boolean };
+export type TripState = { status: "locked" } | { status: "missing" } | { status: "ready"; bundle: TripBundle; offline: boolean };
 
 export function tripQueryKey(id: string) {
   return ["trip", id] as const;
@@ -88,6 +88,8 @@ export function useTrip(tripId: string) {
       try {
         const res = await fetchTrip({ data: { tripId } });
         if (res.locked) return { status: "locked" };
+        if ("missing" in res && res.missing) return { status: "missing" };
+        if (!("bundle" in res)) return { status: "missing" };
         // Re-apply anything still waiting in the outbox.
         const bundle = getOutbox(tripId).reduce(applyLocal, res.bundle);
         write(`roam:bundle:${tripId}`, bundle);
@@ -111,6 +113,7 @@ export function useTripOps(tripId: string) {
       await send({ data: { tripId, ops: box } });
       // Drop only the ops we sent; new ones may have been queued meanwhile.
       write(outboxKey(tripId), getOutbox(tripId).slice(box.length));
+      window.dispatchEvent(new Event("roam:synced"));
     } catch {
       /* still offline — keep queued */
     }
@@ -129,6 +132,11 @@ export function useTripOps(tripId: string) {
 
   return useCallback(
     (op: TripOp) => {
+      const cur = qc.getQueryData<TripState>(tripQueryKey(tripId));
+      if (cur?.status === "ready" && cur.bundle.trip.is_demo) {
+        window.dispatchEvent(new Event("roam:demo-write"));
+        return;
+      }
       qc.setQueryData<TripState>(tripQueryKey(tripId), (prev) => {
         if (!prev || prev.status !== "ready") return prev;
         const bundle = applyLocal(prev.bundle, op);
@@ -136,6 +144,7 @@ export function useTripOps(tripId: string) {
         return { ...prev, bundle };
       });
       write(outboxKey(tripId), [...getOutbox(tripId), op]);
+      window.dispatchEvent(new Event("roam:queued"));
       void flush();
     },
     [flush, qc, tripId],
@@ -152,4 +161,21 @@ export function money(cents: number, currency = "AUD") {
   } catch {
     return `$${(cents / 100).toFixed(2)}`;
   }
+}
+
+/** Number of changes still waiting to sync; updates live. */
+export function usePendingCount(tripId: string) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    const upd = () => setN(getOutbox(tripId).length);
+    upd();
+    const evs = ["roam:queued", "roam:synced", "online", "offline"];
+    evs.forEach((e) => window.addEventListener(e, upd));
+    const t = setInterval(upd, 3000);
+    return () => {
+      evs.forEach((e) => window.removeEventListener(e, upd));
+      clearInterval(t);
+    };
+  }, [tripId]);
+  return n;
 }
