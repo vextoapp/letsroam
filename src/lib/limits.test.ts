@@ -1,9 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { normaliseCode, overTripLimit } from "./limits";
+import { needsOwnKey, normaliseCode, overRemixLimit } from "./limits";
 
-describe("trip creation limit", () => {
-  it("allows the 5th trip in an hour", () => expect(overTripLimit(4)).toBe(false));
-  it("blocks the 6th trip in an hour", () => expect(overTripLimit(5)).toBe(true));
+describe("one free AI plan per person", () => {
+  it("first plan is free", () => expect(needsOwnKey(0)).toBe(false));
+  it("second plan needs their own key", () => expect(needsOwnKey(1)).toBe(true));
+});
+
+describe("free remixes per trip per day", () => {
+  it("allows the 10th remix", () => expect(overRemixLimit(9)).toBe(false));
+  it("blocks the 11th remix", () => expect(overRemixLimit(10)).toBe(true));
 });
 
 describe("trip code input", () => {

@@ -1,6 +1,9 @@
 import { createOpenAI } from "@ai-sdk/openai";
-import { streamText, Output, NoObjectGeneratedError, APICallError } from "ai";
+import { createAnthropic } from "@ai-sdk/anthropic";
+import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import { streamText, generateText, Output, NoObjectGeneratedError, APICallError, type LanguageModel } from "ai";
 import type { z } from "zod/v4";
+import { PROVIDERS, type UserAiKey } from "./ai-key";
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1";
 const MODEL = "openai/gpt-6-astra";
@@ -17,12 +20,55 @@ function runIdFetch() {
   };
 }
 
-/** Streams a structured Responses call and returns the parsed object. */
+function userModel(u: UserAiKey): LanguageModel {
+  const model = u.model || PROVIDERS.find((p) => p.id === u.provider)!.defaultModel;
+  switch (u.provider) {
+    case "openai":
+      return createOpenAI({ apiKey: u.key })(model);
+    case "anthropic":
+      return createAnthropic({ apiKey: u.key })(model);
+    case "google":
+      return createGoogleGenerativeAI({ apiKey: u.key })(model);
+    case "openrouter":
+      return createOpenAI({ apiKey: u.key, baseURL: "https://openrouter.ai/api/v1" }).chat(model);
+  }
+}
+
+function mapError(e: unknown, own: boolean): never {
+  if (NoObjectGeneratedError.isInstance(e)) throw new Error("The planner got muddled. Try again in a moment.");
+  if (APICallError.isInstance(e)) {
+    const s = e.statusCode;
+    console.error("AI error", own ? "(own key)" : "(gateway)", s);
+    if (own) {
+      if (s === 401 || s === 403) throw new Error("That AI key didn't work. Check it in Settings.");
+      if (s === 402 || s === 429) throw new Error("Your AI provider says you're out of credit or rate-limited. Check your account with them.");
+      if (s === 404) throw new Error("Your AI provider doesn't offer that model. Clear the model box in Settings.");
+      throw new Error("Your AI provider couldn't respond. Try again shortly.");
+    }
+    if (s === 402) throw new Error("Roam's free planner is out of credit right now. Add your own AI key in Settings to keep planning.");
+    if (s === 429) throw new Error("The planner is busy right now. Wait a minute and try again.");
+    if (s === 403) throw new Error("The AI planner isn't available right now.");
+    throw new Error("The planner couldn't respond. Try again shortly.");
+  }
+  console.error(own ? "AI error (own key)" : e);
+  throw new Error("The planner couldn't respond. Try again shortly.");
+}
+
+/** Streams a structured call and returns the parsed object. Uses the person's own key when given. */
 export async function generateStructured<S extends z.ZodType>(
   schema: S,
   instructions: string,
   prompt: string,
+  userKey?: UserAiKey,
 ): Promise<z.infer<S>> {
+  if (userKey) {
+    try {
+      const r = streamText({ model: userModel(userKey), system: instructions, prompt, output: Output.object({ schema }) });
+      return (await r.output) as z.infer<S>;
+    } catch (e) {
+      mapError(e, true);
+    }
+  }
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new Error("AI is not configured for this app.");
   const provider = createOpenAI({
@@ -49,18 +95,15 @@ export async function generateStructured<S extends z.ZodType>(
   try {
     return (await result.output) as z.infer<S>;
   } catch (e) {
-    if (NoObjectGeneratedError.isInstance(e)) {
-      throw new Error("The planner got muddled. Try again in a moment.");
-    }
-    if (APICallError.isInstance(e)) {
-      const s = e.statusCode;
-      console.error("AI gateway error", s, e.responseBody);
-      if (s === 402) throw new Error("AI credits have run out for this app. Top up in Settings → Plans & credits.");
-      if (s === 429) throw new Error("The planner is busy right now. Wait a minute and try again.");
-      if (s === 403) throw new Error("The AI planner isn't available for this workspace right now.");
-      throw new Error("The planner couldn't respond. Try again shortly.");
-    }
-    console.error(e);
-    throw new Error("The planner couldn't respond. Try again shortly.");
+    mapError(e, false);
+  }
+}
+
+/** Tiny call to check a person's key works. */
+export async function testKey(userKey: UserAiKey) {
+  try {
+    await generateText({ model: userModel(userKey), prompt: "Reply with OK.", maxOutputTokens: 16 });
+  } catch (e) {
+    mapError(e, true);
   }
 }
