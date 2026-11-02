@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Compass } from "lucide-react";
+import logo from "@/assets/roam-logo.png";
 import { DEMO_TRIP_ID } from "@/lib/demo";
 
 export function SiteHeader({ showMyTrips = false }: { showMyTrips?: boolean }) {
@@ -7,7 +8,7 @@ export function SiteHeader({ showMyTrips = false }: { showMyTrips?: boolean }) {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
       <nav className="mx-auto flex max-w-5xl items-center gap-4 px-5 py-3">
         <Link to="/" className="flex items-center gap-2 font-semibold">
-          <Compass className="h-5 w-5 text-primary" />
+          <img src={logo} alt="" width={28} height={28} className="h-7 w-7 rounded-md" />
           <span className="trip-heading text-2xl">Roam</span>
         </Link>
         <div className="ml-auto hidden items-center gap-5 text-sm text-muted-foreground md:flex">
@@ -30,7 +31,7 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-5xl gap-8 px-5 py-10 sm:grid-cols-5">
         <div>
           <Link to="/" className="flex items-center gap-2">
-            <Compass className="h-5 w-5 text-primary" />
+            <img src={logo} alt="" width={28} height={28} className="h-7 w-7 rounded-md" />
             <span className="trip-heading text-2xl">Roam</span>
           </Link>
           <p className="mt-2 text-sm text-muted-foreground">Group trips, planned in a minute. A <a href="https://vexto.app" target="_blank" rel="noopener" className="underline hover:text-foreground">Vexto</a> app.</p>
