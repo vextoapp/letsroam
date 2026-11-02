@@ -137,6 +137,24 @@ export type Database = {
         }
         Relationships: []
       }
+      trip_ai_uses: {
+        Row: {
+          created_at: string
+          id: number
+          trip_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          trip_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          trip_id?: string
+        }
+        Relationships: []
+      }
       trip_checks: {
         Row: {
           done_at: string
@@ -295,33 +313,39 @@ export type Database = {
           code_hash: string
           created_at: string
           creator_hash: string | null
+          device_id: string | null
           id: string
           is_demo: boolean
           plan: Json | null
           title: string
           updated_at: string
+          used_own_key: boolean
         }
         Insert: {
           brief?: Json
           code_hash: string
           created_at?: string
           creator_hash?: string | null
+          device_id?: string | null
           id: string
           is_demo?: boolean
           plan?: Json | null
           title?: string
           updated_at?: string
+          used_own_key?: boolean
         }
         Update: {
           brief?: Json
           code_hash?: string
           created_at?: string
           creator_hash?: string | null
+          device_id?: string | null
           id?: string
           is_demo?: boolean
           plan?: Json | null
           title?: string
           updated_at?: string
+          used_own_key?: boolean
         }
         Relationships: []
       }
