@@ -2,7 +2,11 @@ import { createOpenAI } from "@ai-sdk/openai";
 import { createAnthropic } from "@ai-sdk/anthropic";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { streamText, generateText, Output, NoObjectGeneratedError, APICallError, type LanguageModel } from "ai";
-import type { z } from "zod/v4";
+import { z } from "zod/v4";
+
+function zodJsonSchema(s: z.ZodType) {
+  try { return z.toJSONSchema(s); } catch { return {}; }
+}
 import { PROVIDERS, type UserAiKey } from "./ai-key";
 
 const GATEWAY = "https://ai.gateway.lovable.dev/v1";
@@ -21,7 +25,8 @@ function runIdFetch() {
 }
 
 function userModel(u: UserAiKey): LanguageModel {
-  const model = u.model || PROVIDERS.find((p) => p.id === u.provider)!.defaultModel;
+  const info = PROVIDERS.find((p) => p.id === u.provider)!;
+  const model = u.model || info.defaultModel;
   switch (u.provider) {
     case "openai":
       return createOpenAI({ apiKey: u.key })(model);
@@ -29,8 +34,8 @@ function userModel(u: UserAiKey): LanguageModel {
       return createAnthropic({ apiKey: u.key })(model);
     case "google":
       return createGoogleGenerativeAI({ apiKey: u.key })(model);
-    case "openrouter":
-      return createOpenAI({ apiKey: u.key, baseURL: "https://openrouter.ai/api/v1" }).chat(model);
+    default:
+      return createOpenAI({ apiKey: u.key, baseURL: info.baseURL! }).chat(model);
   }
 }
 
@@ -66,8 +71,23 @@ export async function generateStructured<S extends z.ZodType>(
       const r = streamText({ model: userModel(userKey), instructions, prompt, output: Output.object({ schema }) });
       return (await r.output) as z.infer<S>;
     } catch (e) {
-      mapError(e, true);
+      const formatIssue = NoObjectGeneratedError.isInstance(e) || (APICallError.isInstance(e) && e.statusCode === 400);
+      if (!formatIssue) mapError(e, true);
     }
+    // Looser retry: some models can't do strict structured output; ask for plain JSON and validate ourselves.
+    try {
+      const { text } = await generateText({
+        model: userModel(userKey),
+        instructions,
+        prompt: `${prompt}\n\nReply with ONLY a JSON object matching this JSON Schema, no prose, no code fences:\n${JSON.stringify(zodJsonSchema(schema))}`,
+      });
+      const raw = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+      const parsed = schema.safeParse(JSON.parse(raw));
+      if (parsed.success) return parsed.data as z.infer<S>;
+    } catch (e) {
+      if (APICallError.isInstance(e)) mapError(e, true);
+    }
+    throw new Error("This model struggled with the trip format — try a different model or provider in Settings.");
   }
   const apiKey = process.env["LOVABLE_API_KEY"];
   if (!apiKey) throw new Error("AI is not configured for this app.");
