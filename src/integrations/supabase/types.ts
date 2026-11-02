@@ -137,6 +137,108 @@ export type Database = {
         }
         Relationships: []
       }
+      trip_checks: {
+        Row: {
+          done_at: string
+          done_by: string
+          item_key: string
+          trip_id: string
+        }
+        Insert: {
+          done_at?: string
+          done_by: string
+          item_key: string
+          trip_id: string
+        }
+        Update: {
+          done_at?: string
+          done_by?: string
+          item_key?: string
+          trip_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trip_checks_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "trips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trip_expenses: {
+        Row: {
+          amount_cents: number
+          category: string
+          created_at: string
+          day_index: number
+          id: string
+          label: string
+          paid_by: string
+          trip_id: string
+        }
+        Insert: {
+          amount_cents: number
+          category?: string
+          created_at?: string
+          day_index?: number
+          id?: string
+          label: string
+          paid_by: string
+          trip_id: string
+        }
+        Update: {
+          amount_cents?: number
+          category?: string
+          created_at?: string
+          day_index?: number
+          id?: string
+          label?: string
+          paid_by?: string
+          trip_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trip_expenses_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "trips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trip_notes: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          id: string
+          trip_id: string
+        }
+        Insert: {
+          author: string
+          body: string
+          created_at?: string
+          id?: string
+          trip_id: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          id?: string
+          trip_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trip_notes_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "trips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       trip_settings: {
         Row: {
           booked: boolean
@@ -154,6 +256,65 @@ export type Database = {
           booked?: boolean
           chosen_site?: string | null
           id?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      trip_votes: {
+        Row: {
+          choice: string
+          member: string
+          poll_id: string
+          trip_id: string
+        }
+        Insert: {
+          choice: string
+          member: string
+          poll_id: string
+          trip_id: string
+        }
+        Update: {
+          choice?: string
+          member?: string
+          poll_id?: string
+          trip_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trip_votes_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "trips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trips: {
+        Row: {
+          brief: Json
+          code_hash: string
+          created_at: string
+          id: string
+          plan: Json | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          brief?: Json
+          code_hash: string
+          created_at?: string
+          id: string
+          plan?: Json | null
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          brief?: Json
+          code_hash?: string
+          created_at?: string
+          id?: string
+          plan?: Json | null
+          title?: string
           updated_at?: string
         }
         Relationships: []
