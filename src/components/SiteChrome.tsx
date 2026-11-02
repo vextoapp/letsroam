@@ -1,0 +1,83 @@
+import { Link } from "@tanstack/react-router";
+import { Compass, Sparkles } from "lucide-react";
+import { DEMO_TRIP_ID } from "@/lib/demo";
+
+export function SiteHeader({ showMyTrips = false }: { showMyTrips?: boolean }) {
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur">
+      <nav className="mx-auto flex max-w-5xl items-center gap-4 px-5 py-3">
+        <Link to="/" className="flex items-center gap-2 font-semibold">
+          <Compass className="h-5 w-5 text-primary" />
+          <span className="trip-heading text-2xl">Roam</span>
+        </Link>
+        <div className="ml-auto hidden items-center gap-5 text-sm text-muted-foreground md:flex">
+          <a href="/#how" className="hover:text-foreground">How it works</a>
+          <a href="/#features" className="hover:text-foreground">Features</a>
+          <a href="/#faq" className="hover:text-foreground">FAQ</a>
+          {showMyTrips && <a href="/#my-trips" className="hover:text-foreground">My trips</a>}
+        </div>
+        <Link to="/new" className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground md:ml-0">
+          <Sparkles className="h-4 w-4" /> Plan a trip
+        </Link>
+      </nav>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="border-t border-border bg-card/40">
+      <div className="mx-auto grid max-w-5xl gap-8 px-5 py-10 sm:grid-cols-4">
+        <div>
+          <Link to="/" className="flex items-center gap-2">
+            <Compass className="h-5 w-5 text-primary" />
+            <span className="trip-heading text-2xl">Roam</span>
+          </Link>
+          <p className="mt-2 text-sm text-muted-foreground">Group trips, planned in a minute.</p>
+        </div>
+        <FooterCol title="Product">
+          <Link to="/new">Plan a trip</Link>
+          <Link to="/t/$tripId" params={{ tripId: DEMO_TRIP_ID }}>Sample trip</Link>
+          <a href="/#install">Install app</a>
+        </FooterCol>
+        <FooterCol title="Help">
+          <a href="/#how">How it works</a>
+          <a href="/#faq">FAQ</a>
+        </FooterCol>
+        <FooterCol title="Legal">
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+        </FooterCol>
+      </div>
+      <div className="border-t border-border">
+        <div className="mx-auto flex max-w-5xl flex-col gap-1 px-5 py-4 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+          <span>© {new Date().getFullYear()} Roam</span>
+          <span>Plans made with AI — double-check bookings and conditions.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <h3 className="text-xs font-semibold uppercase tracking-widest text-foreground">{title}</h3>
+      <div className="mt-3 flex flex-col gap-2 text-sm text-muted-foreground [&>a:hover]:text-foreground">{children}</div>
+    </div>
+  );
+}
+
+export function LegalPage({ title, updated, children }: { title: string; updated: string; children: React.ReactNode }) {
+  return (
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+      <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-12">
+        <h1 className="trip-heading text-5xl">{title}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Last updated {updated}</p>
+        <div className="mt-8 space-y-6 text-muted-foreground [&_h2]:trip-heading [&_h2]:text-2xl [&_h2]:text-foreground">{children}</div>
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}
