@@ -1,5 +1,19 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { Day, Plan, TripBrief } from "./plan-schema";
+import { parseUserKey, type UserAiKey } from "./ai-key";
+
+type AiIn = { aiKey?: UserAiKey | undefined; deviceId?: string | undefined };
+
+/** Free remixes are capped per trip per day unless the person brings their own key. */
+async function chargeRemix(tripId: string, aiKey?: UserAiKey) {
+  if (aiKey) return;
+  const s = await import("./trips.server");
+  const { overRemixLimit } = await import("./limits");
+  const since = new Date(Date.now() - 86400_000).toISOString();
+  const { count } = await s.db.from("trip_ai_uses").select("id", { count: "exact", head: true }).eq("trip_id", tripId).gte("created_at", since);
+  if (overRemixLimit(count ?? 0)) throw new Error("You've used today's 10 free AI changes for this trip. Add your own AI key in Settings for unlimited changes.");
+  await s.db.from("trip_ai_uses").insert({ trip_id: tripId });
+}
 
 export type TripOp =
   | { op: "check"; key: string; done: boolean; by: string }
@@ -19,20 +33,22 @@ export type TripBundle = {
 };
 
 export const createTrip = createServerFn({ method: "POST" })
-  .inputValidator((d: { brief: TripBrief }) => d)
-  .handler(async ({ data }) => {
+  .inputValidator((d: { brief: TripBrief } & AiIn) => ({ brief: d.brief, aiKey: parseUserKey(d.aiKey), deviceId: typeof d.deviceId === "string" ? d.deviceId.slice(0, 64) : "" }))
+  .handler(async ({ data }): Promise<{ needsKey: true } | { needsKey: false; id: string; code: string; title: string; destination: string }> => {
     const s = await import("./trips.server");
     const { generateStructured } = await import("./ai.server");
     const { planSchema, withIds, tripDays } = await import("./plan-schema");
     const b = data.brief;
     if (!b.members?.length || !b.startDate || !b.endDate) throw new Error("Add the crew and dates first.");
-    const { overTripLimit } = await import("./limits");
+    const { needsOwnKey } = await import("./limits");
     const creator_hash = await s.callerHash();
-    const since = new Date(Date.now() - 3600_000).toISOString();
-    const { count } = await s.db.from("trips").select("id", { count: "exact", head: true }).eq("creator_hash", creator_hash).gte("created_at", since);
-    if (overTripLimit(count ?? 0)) throw new Error("Whoa, that's a lot of trips! You can plan up to 5 an hour — take a breather and try again soon.");
+    if (!data.aiKey) {
+      const who = data.deviceId ? `creator_hash.eq.${creator_hash},device_id.eq.${data.deviceId}` : `creator_hash.eq.${creator_hash}`;
+      const { count } = await s.db.from("trips").select("id", { count: "exact", head: true }).eq("used_own_key", false).eq("is_demo", false).or(who);
+      if (needsOwnKey(count ?? 0)) return { needsKey: true };
+    }
     const days = tripDays(b);
-    const ai = await generateStructured(planSchema, s.PLANNER_INSTRUCTIONS, s.planPrompt(b, days));
+    const ai = await generateStructured(planSchema, s.PLANNER_INSTRUCTIONS, s.planPrompt(b, days), data.aiKey);
     const plan = withIds(ai, b);
     // Make sure every member has a role.
     for (const m of b.members) {
@@ -49,10 +65,12 @@ export const createTrip = createServerFn({ method: "POST" })
       brief: b as never,
       plan: plan as never,
       creator_hash,
+      device_id: data.deviceId || null,
+      used_own_key: !!data.aiKey,
     });
     if (error) throw new Error("Couldn't save the trip.");
     await s.grantAccess(id);
-    return { id, code, title: plan.title, destination: plan.destination };
+    return { needsKey: false, id, code, title: plan.title, destination: plan.destination };
   });
 
 export const joinTrip = createServerFn({ method: "POST" })
@@ -123,7 +141,7 @@ export const applyOps = createServerFn({ method: "POST" })
 
 /** AI rewrites one day: remix ("cheaper", "more chill") or live re-plan ("running late", "raining"). */
 export const reworkDay = createServerFn({ method: "POST" })
-  .inputValidator((d: { tripId: string; dayIndex: number; request: string; fromTime: string | null }) => d)
+  .inputValidator((d: { tripId: string; dayIndex: number; request: string; fromTime: string | null } & AiIn) => ({ ...d, aiKey: parseUserKey(d.aiKey) }))
   .handler(async ({ data }): Promise<Day> => {
     const s = await import("./trips.server");
     await s.requireAccess(data.tripId);
@@ -134,13 +152,14 @@ export const reworkDay = createServerFn({ method: "POST" })
     const plan = row!.plan as unknown as Plan;
     const day = plan.days[data.dayIndex];
     if (!day) throw new Error("That day doesn't exist.");
+    await chargeRemix(data.tripId, data.aiKey);
     const strip = (d: Day) => ({ title: d.title, theme: d.theme, budgetLow: d.budgetLow, budgetHigh: d.budgetHigh, stops: d.stops.map(({ id: _id, ...st }) => st) });
     const prompt = `Trip brief:\n${s.briefText(brief, tripDays(brief))}\n\nDestination: ${plan.destination}\n\nCurrent plan for day ${data.dayIndex + 1} (${day.date}):\n${JSON.stringify(strip(day))}\n\n${
       data.fromTime
         ? `LIVE RE-PLAN. It is now ${data.fromTime}. Keep stops before ${data.fromTime} unchanged, then rework the rest of the day because: ${data.request}`
         : `Rework this day because: ${data.request}`
     }\nReturn the full updated day.`;
-    const ai = await generateStructured(daySchema, s.PLANNER_INSTRUCTIONS, prompt);
+    const ai = await generateStructured(daySchema, s.PLANNER_INSTRUCTIONS, prompt, data.aiKey);
     const next = withIdsDay(ai, day.date);
     // Keep ids of unchanged earlier stops so their ticks survive.
     next.stops = next.stops.map((st) => day.stops.find((o) => o.title === st.title && o.time === st.time) ?? st);
@@ -150,10 +169,11 @@ export const reworkDay = createServerFn({ method: "POST" })
   });
 
 export const rebalanceRoles = createServerFn({ method: "POST" })
-  .inputValidator((d: { tripId: string }) => d)
+  .inputValidator((d: { tripId: string } & AiIn) => ({ tripId: String(d.tripId), aiKey: parseUserKey(d.aiKey) }))
   .handler(async ({ data }) => {
     const s = await import("./trips.server");
     await s.requireAccess(data.tripId);
+    await chargeRemix(data.tripId, data.aiKey);
     const { generateStructured } = await import("./ai.server");
     const { rolesSchema, tripDays } = await import("./plan-schema");
     const { data: row } = await s.db.from("trips").select("brief,plan").eq("id", data.tripId).single();
@@ -163,6 +183,7 @@ export const rebalanceRoles = createServerFn({ method: "POST" })
       rolesSchema,
       s.PLANNER_INSTRUCTIONS,
       `Trip brief:\n${s.briefText(brief, tripDays(brief))}\nDestination: ${plan.destination}\nCurrent roles: ${JSON.stringify(plan.roles)}\n\nRebalance roles so the load is genuinely fair: each of ${brief.members.join(", ")} gets one fresh role and a bring-list of the same length (4 items), covering all shared gear without duplicates.`,
+      data.aiKey,
     );
     plan.roles = ai.roles.map((r) => ({ ...r, id: Math.random().toString(36).slice(2, 10) }));
     await s.db.from("trips").update({ plan: plan as never, updated_at: new Date().toISOString() }).eq("id", data.tripId);
@@ -175,5 +196,14 @@ export const forgetTripOnServer = createServerFn({ method: "POST" })
     const s = await import("./trips.server");
     await s.requireAccess(data.tripId);
     await s.db.from("trips").delete().eq("id", data.tripId);
+    return { ok: true };
+  });
+
+export const testAiKey = createServerFn({ method: "POST" })
+  .inputValidator((d: { aiKey: UserAiKey }) => ({ aiKey: parseUserKey(d.aiKey) }))
+  .handler(async ({ data }) => {
+    if (!data.aiKey) throw new Error("That doesn't look like a valid key.");
+    const { testKey } = await import("./ai.server");
+    await testKey(data.aiKey);
     return { ok: true };
   });

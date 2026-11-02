@@ -1,7 +1,8 @@
+import { loadAiKey, deviceId } from "@/lib/ai-key";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Map, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, KeyRound, Map, X } from "lucide-react";
 import { createTrip } from "@/lib/trips.functions";
 import { VIBES, type TripBrief } from "@/lib/plan-schema";
 import { saveTrip } from "@/lib/trip-client";
@@ -36,9 +37,18 @@ function NewTrip() {
   const [err, setErr] = useState("");
   const [stage, setStage] = useState(0);
   const [slow, setSlow] = useState(false);
+  const [needsKey, setNeedsKey] = useState(false);
   const create = useServerFn(createTrip);
   const navigate = useNavigate();
   const set = <K extends keyof TripBrief>(k: K, v: TripBrief[K]) => setB((p) => ({ ...p, [k]: v }));
+
+  useEffect(() => {
+    const d = sessionStorage.getItem("roam:draft");
+    if (!d) return;
+    sessionStorage.removeItem("roam:draft");
+    try { setB(JSON.parse(d)); setStep(steps.length - 1); } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!busy) return;
@@ -150,7 +160,13 @@ function NewTrip() {
     setErr("");
     setStage(0);
     try {
-      const res = await create({ data: { brief: b } });
+      const res = await create({ data: { brief: b, aiKey: loadAiKey() ?? undefined, deviceId: deviceId() } });
+      if (res.needsKey) {
+        sessionStorage.setItem("roam:draft", JSON.stringify(b));
+        setNeedsKey(true);
+        setBusy(false);
+        return;
+      }
       localStorage.setItem(`roam:code:${res.id}`, res.code);
       saveTrip({ id: res.id, title: res.title, destination: res.destination, start: b.startDate, end: b.endDate });
       await navigate({ to: "/t/$tripId", params: { tripId: res.id } });
@@ -178,6 +194,18 @@ function NewTrip() {
         </ul>
         <p className="mt-6 text-xs text-muted-foreground">This usually takes under a minute. Keep this screen open.</p>
         {slow && <p className="mt-2 text-xs text-muted-foreground">Still going — big trips take a little longer. Your answers are saved if anything goes wrong.</p>}
+      </div>
+    );
+  }
+
+  if (needsKey) {
+    return (
+      <div className="mx-auto flex min-h-screen max-w-md flex-col items-center justify-center px-6 text-center">
+        <KeyRound className="h-10 w-10 text-primary" />
+        <h1 className="trip-heading mt-6 text-4xl">You've used your free plan</h1>
+        <p className="mt-3 text-muted-foreground">Every device gets one trip planned on us. To keep planning, add your own AI key from OpenAI, Anthropic, Google Gemini or OpenRouter. It stays on this device and your answers here are kept.</p>
+        <Link to="/settings" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground">Add my AI key</Link>
+        <button onClick={() => setNeedsKey(false)} className="mt-3 text-sm text-muted-foreground underline">Back to my answers</button>
       </div>
     );
   }

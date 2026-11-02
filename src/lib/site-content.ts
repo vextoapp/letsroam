@@ -1,6 +1,6 @@
 /** Shared marketing copy used by the home, How it works and FAQ pages. */
 export const FAQ_SHORT = [
-  ["Is it free?", "Yes. Plan as many trips as you like, within a small hourly limit to keep things fair."],
+  ["Is it free?", "Your first AI-planned trip is on us. After that, add your own AI key (OpenAI, Anthropic, Google Gemini or OpenRouter) in Settings and plan as many as you like — you only pay your provider for what you use. Joining, editing and the sample trip are always free."],
   ["Do we need accounts?", "No. Each trip has a link and a 6-character code. Your crew joins with both and picks their name."],
   ["How private is my trip?", "Only people with the link and code can open it. Anyone with both can edit, so share them only with your crew."],
   ["Does it work offline?", "Yes. Install Roam on your phone and open your trip once — it keeps working without signal and syncs when you're back online."],
@@ -14,5 +14,5 @@ export const FAQ_MORE = [
   ["What if I lose the code?", "Anyone already in the trip can see the code on the trip's home tab. Ask them to resend it."],
   ["How do I remove a trip?", "On the home page, tap the bin icon next to the trip. That removes it from your device only."],
   ["Can I use it for family trips?", "Absolutely. Pick the Family-safe vibe and Roam keeps the plan kid-friendly, with gentler pacing."],
-  ["Is there a trip limit?", "Each device can create a few new trips per hour. Opening and editing existing trips is unlimited."],
+  ["Is there a trip limit?", "Each person gets one free AI-planned trip, plus up to 10 free AI changes (remixes, re-plans) per trip each day. With your own AI key there's no limit. Ticking, voting, spending and notes are always unlimited."],
 ] as const;

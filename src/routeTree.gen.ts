@@ -15,6 +15,7 @@ import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as NewRouteImport } from './routes/new'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TTripIdRouteImport } from './routes/t.$tripId'
 import { Route as TTripIdIndexRouteImport } from './routes/t.$tripId.index'
@@ -53,6 +54,11 @@ const NewRoute = NewRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -108,6 +114,7 @@ export interface FileRoutesByFullPath {
   '/install': typeof InstallRoute
   '/new': typeof NewRoute
   '/privacy': typeof PrivacyRoute
+  '/settings': typeof SettingsRoute
   '/terms': typeof TermsRoute
   '/t/$tripId': typeof TTripIdRouteWithChildren
   '/t/$tripId/budget': typeof TTripIdBudgetRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/install': typeof InstallRoute
   '/new': typeof NewRoute
   '/privacy': typeof PrivacyRoute
+  '/settings': typeof SettingsRoute
   '/terms': typeof TermsRoute
   '/t/$tripId/budget': typeof TTripIdBudgetRoute
   '/t/$tripId/food': typeof TTripIdFoodRoute
@@ -142,6 +150,7 @@ export interface FileRoutesById {
   '/install': typeof InstallRoute
   '/new': typeof NewRoute
   '/privacy': typeof PrivacyRoute
+  '/settings': typeof SettingsRoute
   '/terms': typeof TermsRoute
   '/t/$tripId': typeof TTripIdRouteWithChildren
   '/t/$tripId/budget': typeof TTripIdBudgetRoute
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/new'
     | '/privacy'
+    | '/settings'
     | '/terms'
     | '/t/$tripId'
     | '/t/$tripId/budget'
@@ -178,6 +188,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/new'
     | '/privacy'
+    | '/settings'
     | '/terms'
     | '/t/$tripId/budget'
     | '/t/$tripId/food'
@@ -194,6 +205,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/new'
     | '/privacy'
+    | '/settings'
     | '/terms'
     | '/t/$tripId'
     | '/t/$tripId/budget'
@@ -212,6 +224,7 @@ export interface RootRouteChildren {
   InstallRoute: typeof InstallRoute
   NewRoute: typeof NewRoute
   PrivacyRoute: typeof PrivacyRoute
+  SettingsRoute: typeof SettingsRoute
   TermsRoute: typeof TermsRoute
   TTripIdRoute: typeof TTripIdRouteWithChildren
 }
@@ -258,6 +271,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -356,6 +376,7 @@ const rootRouteChildren: RootRouteChildren = {
   InstallRoute: InstallRoute,
   NewRoute: NewRoute,
   PrivacyRoute: PrivacyRoute,
+  SettingsRoute: SettingsRoute,
   TermsRoute: TermsRoute,
   TTripIdRoute: TTripIdRouteWithChildren,
 }
