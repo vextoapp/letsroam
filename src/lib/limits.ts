@@ -5,13 +5,7 @@ export function overTripLimit(createdLastHour: number) {
   return createdLastHour >= TRIPS_PER_HOUR;
 }
 
-/** Normalise a typed trip code: uppercase, strip spaces, map look-alikes to the code alphabet. */
+/** Normalise a typed or pasted trip code: uppercase, drop spaces/dashes, max 6 chars. */
 export function normaliseCode(input: string) {
-  return input
-    .toUpperCase()
-    .replace(/[^A-Z0-9]/g, "")
-    .replace(/O/g, "0")
-    .replace(/0/g, "Q")
-    .replace(/[IL1]/g, "J")
-    .slice(0, 6);
+  return input.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
 }
