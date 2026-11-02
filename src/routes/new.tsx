@@ -85,7 +85,7 @@ function NewTrip() {
       body: (
         <>
           <form onSubmit={(e) => { e.preventDefault(); addMember(); }} className="flex gap-2">
-            <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="Add a name, press Enter" aria-label="Crew member name" />
+            <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} placeholder="Add a name, press Enter" aria-label="Crew member name" data-enter-own="1" />
             <button className="rounded-lg bg-secondary px-4 font-semibold">Add</button>
           </form>
           <div className="flex flex-wrap gap-2">
