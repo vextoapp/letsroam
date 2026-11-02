@@ -4,7 +4,7 @@ import { Card } from "@/components/CheckItem";
 import { useTripCtx } from "@/lib/trip-context";
 import { money } from "@/lib/trip-client";
 
-export const Route = createFileRoute("/t/$tripId/recap")({ component: Recap });
+export const Route = createFileRoute("/t/$tripId/recap")({ staticData: { sitemap: false }, component: Recap });
 
 function Recap() {
   const { plan, bundle } = useTripCtx();

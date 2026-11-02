@@ -9,6 +9,7 @@ import { testAiKey } from "@/lib/trips.functions";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/settings")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Settings | Roam" },

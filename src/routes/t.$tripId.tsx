@@ -10,6 +10,7 @@ import { forgetTrip, saveTrip, tripQueryKey, usePendingCount, type TripState, us
 import { TripContext } from "@/lib/trip-context";
 
 export const Route = createFileRoute("/t/$tripId")({
+  staticData: { sitemap: "exclude-subtree" },
   ssr: false,
   head: () => ({
     meta: [

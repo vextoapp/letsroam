@@ -10,7 +10,7 @@ import { rebalanceRoles } from "@/lib/trips.functions";
 import { tripQueryKey } from "@/lib/trip-client";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/t/$tripId/")({ component: Overview });
+export const Route = createFileRoute("/t/$tripId/")({ staticData: { sitemap: false }, component: Overview });
 
 function useCountdown(target: string) {
   const [now, setNow] = useState<number | null>(null);
