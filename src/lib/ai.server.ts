@@ -63,7 +63,7 @@ export async function generateStructured<S extends z.ZodType>(
 ): Promise<z.infer<S>> {
   if (userKey) {
     try {
-      const r = streamText({ model: userModel(userKey), system: instructions, prompt, output: Output.object({ schema }) });
+      const r = streamText({ model: userModel(userKey), instructions, prompt, output: Output.object({ schema }) });
       return (await r.output) as z.infer<S>;
     } catch (e) {
       mapError(e, true);

@@ -1,3 +1,4 @@
+import { loadAiKey } from "@/lib/ai-key";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -44,7 +45,7 @@ function Live() {
     setBusy(label);
     setErr("");
     try {
-      await rework({ data: { tripId, dayIndex: dayIdx, request, fromTime: now?.time ?? "12:00" } });
+      await rework({ data: { tripId, dayIndex: dayIdx, request, fromTime: now?.time ?? "12:00", aiKey: loadAiKey() ?? undefined } });
       await qc.invalidateQueries({ queryKey: tripQueryKey(tripId) });
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Re-plan failed.");

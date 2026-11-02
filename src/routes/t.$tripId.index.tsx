@@ -1,3 +1,4 @@
+import { loadAiKey } from "@/lib/ai-key";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
@@ -132,7 +133,7 @@ function Overview() {
               setRebalancing(true);
               setErr("");
               try {
-                await rebalance({ data: { tripId } });
+                await rebalance({ data: { tripId, aiKey: loadAiKey() ?? undefined } });
                 await qc.invalidateQueries({ queryKey: tripQueryKey(tripId) });
               } catch (e) {
                 setErr(e instanceof Error ? e.message : "Couldn't rebalance.");

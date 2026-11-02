@@ -1,3 +1,4 @@
+import { loadAiKey } from "@/lib/ai-key";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -37,7 +38,7 @@ function PlanPage() {
     setBusy(request);
     setErr("");
     try {
-      await rework({ data: { tripId, dayIndex: dayIdx, request, fromTime: null } });
+      await rework({ data: { tripId, dayIndex: dayIdx, request, fromTime: null, aiKey: loadAiKey() ?? undefined } });
       await qc.invalidateQueries({ queryKey: tripQueryKey(tripId) });
       setCustom("");
     } catch (e) {
