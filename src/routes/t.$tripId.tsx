@@ -37,7 +37,8 @@ function TripLayout() {
   const op = useTripOps(tripId);
   const { me, setMe } = useMe(tripId);
 
-  const ready = q.data?.status === "ready" ? q.data : null;
+  const d = q.data;
+  const ready = d && d.status === "ready" ? d : null;
   useEffect(() => {
     const p = ready?.bundle.trip.plan;
     const b = ready?.bundle.trip.brief;

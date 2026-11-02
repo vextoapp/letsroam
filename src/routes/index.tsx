@@ -27,7 +27,7 @@ function Home() {
   const openLink = (e: React.FormEvent) => {
     e.preventDefault();
     const m = link.match(/\/t\/([a-z0-9]+)/i) ?? link.match(/^([a-z0-9]{6,})$/i);
-    if (m) void navigate({ to: "/t/$tripId", params: { tripId: m[1] } });
+    if (m) void navigate({ to: "/t/$tripId", params: { tripId: m[1]! } });
   };
 
   return (

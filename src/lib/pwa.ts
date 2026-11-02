@@ -11,7 +11,7 @@ function isRefusedContext() {
     return true;
   }
   const host = window.location.hostname.toLowerCase();
-  const label = host.split(".")[0];
+  const label = host.split(".")[0] ?? "";
   const lovableDomains = [".lovable.app", ".gpt-eng.com", ".gptengineer.run"];
   if (lovableDomains.some((d) => host.endsWith(d))) {
     if (PREVIEW_LABEL.test(label)) return true;

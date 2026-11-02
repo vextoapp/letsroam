@@ -12,12 +12,14 @@ export function settleUp(members: string[], spends: { paidBy: string; cents: num
   let i = 0;
   let j = 0;
   while (i < debtors.length && j < creditors.length) {
-    const amt = Math.min(-debtors[i].v, creditors[j].v);
-    out.push({ from: debtors[i].m, to: creditors[j].m, cents: Math.round(amt) });
-    debtors[i].v += amt;
-    creditors[j].v -= amt;
-    if (debtors[i].v > -0.5) i++;
-    if (creditors[j].v < 0.5) j++;
+    const d = debtors[i]!;
+    const c = creditors[j]!;
+    const amt = Math.min(-d.v, c.v);
+    out.push({ from: d.m, to: c.m, cents: Math.round(amt) });
+    d.v += amt;
+    c.v -= amt;
+    if (d.v > -0.5) i++;
+    if (c.v < 0.5) j++;
   }
   return out;
 }

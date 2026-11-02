@@ -24,14 +24,14 @@ function PlanPage() {
   const [custom, setCustom] = useState("");
   const rework = useServerFn(reworkDay);
   const qc = useQueryClient();
-  const day = plan.days[dayIdx];
+  const day = plan.days[dayIdx]!;
 
   const update = (fn: (p: Plan) => void) => {
     const next = structuredClone(plan);
     fn(next);
     op({ op: "setPlan", plan: next });
   };
-  const updateStops = (fn: (s: Stop[]) => Stop[]) => update((p) => { p.days[dayIdx].stops = fn(p.days[dayIdx].stops); });
+  const updateStops = (fn: (s: Stop[]) => Stop[]) => update((p) => { const d = p.days[dayIdx]!; d.stops = fn(d.stops); });
 
   const remix = async (request: string) => {
     setBusy(request);
@@ -95,8 +95,8 @@ function PlanPage() {
                       <CheckItem itemKey={`stop:${s.id}`} label={s.title} sub={s.description} className="-mx-2" />
                     </div>
                     <div className="flex flex-col gap-1 text-muted-foreground">
-                      <button aria-label="Move up" disabled={i === 0} onClick={() => updateStops((st) => { const a = [...st]; [a[i - 1], a[i]] = [a[i], a[i - 1]]; return a; })} className="disabled:opacity-20"><ArrowUp className="h-4 w-4" /></button>
-                      <button aria-label="Move down" disabled={i === day.stops.length - 1} onClick={() => updateStops((st) => { const a = [...st]; [a[i + 1], a[i]] = [a[i], a[i + 1]]; return a; })} className="disabled:opacity-20"><ArrowDown className="h-4 w-4" /></button>
+                      <button aria-label="Move up" disabled={i === 0} onClick={() => updateStops((st) => swap(st, i, i - 1))} className="disabled:opacity-20"><ArrowUp className="h-4 w-4" /></button>
+                      <button aria-label="Move down" disabled={i === day.stops.length - 1} onClick={() => updateStops((st) => swap(st, i, i + 1))} className="disabled:opacity-20"><ArrowDown className="h-4 w-4" /></button>
                     </div>
                   </div>
                   <div className="mt-1 flex gap-3 text-xs text-muted-foreground">
@@ -161,4 +161,12 @@ function StopEditor({ stop, onSave, onCancel }: { stop: Stop; onSave: (s: Stop) 
       </div>
     </div>
   );
+}
+
+function swap<T>(arr: T[], a: number, b: number) {
+  const out = [...arr];
+  const x = out[a]!;
+  out[a] = out[b]!;
+  out[b] = x;
+  return out;
 }

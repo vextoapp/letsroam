@@ -26,7 +26,7 @@ const TRANSPORT = ["Road trip (car)", "Flights + hire car", "Train", "Campervan"
 const STAY = ["Camping", "Motel / hotel", "Airbnb / cabin", "Mix it up"];
 const STAGES = ["Reading the vibe", "Mapping the route", "Timing the stops", "Writing the menu", "Building the grocery list", "Handing out roles", "Checking the weather for packing", "Adding the finishing touches"];
 
-const blank: TripBrief = { from: "", to: "", surprise: false, startDate: "", endDate: "", members: [], budget: "comfort", dietary: [], transport: TRANSPORT[0], stay: STAY[0], vibe: "chill", pace: 3, rhythm: "balanced", notes: "" };
+const blank: TripBrief = { from: "", to: "", surprise: false, startDate: "", endDate: "", members: [], budget: "comfort", dietary: [], transport: TRANSPORT[0]!, stay: STAY[0]!, vibe: "chill", pace: 3, rhythm: "balanced", notes: "" };
 
 function NewTrip() {
   const [b, setB] = useState<TripBrief>(blank);
@@ -174,7 +174,7 @@ function NewTrip() {
     );
   }
 
-  const cur = steps[step];
+  const cur = steps[step]!;
   const last = step === steps.length - 1;
   return (
     <div className="mx-auto flex min-h-screen max-w-xl flex-col px-5 py-6">

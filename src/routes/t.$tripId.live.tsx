@@ -29,12 +29,13 @@ function Live() {
   const todayIdx = now ? plan.days.findIndex((d) => d.date === now.date) : -1;
   const [pick, setPick] = useState<number | null>(null);
   const dayIdx = pick ?? (todayIdx >= 0 ? todayIdx : 0);
-  const day = plan.days[dayIdx];
+  const day = plan.days[dayIdx]!;
   const live = todayIdx === dayIdx;
   const done = new Set(bundle.checks.map((c) => c.item_key));
   const nowIdx = live && now ? day.stops.findLastIndex((s) => s.time <= now.time) : -1;
   const nextIdx = day.stops.findIndex((s, i) => i > nowIdx && !done.has(`stop:${s.id}`));
 
+  const nextStop = nextIdx >= 0 ? nextStop : undefined;
   const rework = useServerFn(reworkDay);
   const qc = useQueryClient();
   const [busy, setBusy] = useState<string | null>(null);
@@ -64,15 +65,15 @@ function Live() {
       </div>
       <SectionTitle kicker={live ? `Live · ${now?.time}` : "Preview"}>{day.title}</SectionTitle>
 
-      {nextIdx >= 0 && (
+      {nextStop && (
         <Card className="border-primary bg-primary/10">
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-primary">Up next · {day.stops[nextIdx].time}</p>
-          <p className="trip-heading mt-1 text-3xl">{KIND_EMOJI[day.stops[nextIdx].kind]} {day.stops[nextIdx].title}</p>
-          <p className="text-sm text-muted-foreground">{day.stops[nextIdx].description}</p>
+          <p className="text-[10px] font-semibold uppercase tracking-widest text-primary">Up next · {nextStop.time}</p>
+          <p className="trip-heading mt-1 text-3xl">{KIND_EMOJI[nextStop.kind]} {nextStop.title}</p>
+          <p className="text-sm text-muted-foreground">{nextStop.description}</p>
           <div className="mt-3 flex gap-2">
-            <button onClick={() => op({ op: "check", key: `stop:${day.stops[nextIdx].id}`, done: true, by: me })} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">✓ We're here / done</button>
-            {day.stops[nextIdx].mapsQuery && (
-              <a href={mapsUrl(day.stops[nextIdx].mapsQuery!)} target="_blank" rel="noreferrer" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 text-sm"><MapPin className="h-4 w-4" /> Navigate</a>
+            <button onClick={() => op({ op: "check", key: `stop:${nextStop.id}`, done: true, by: me })} className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">✓ We're here / done</button>
+            {nextStop.mapsQuery && (
+              <a href={mapsUrl(nextStop.mapsQuery)} target="_blank" rel="noreferrer" className="flex items-center gap-1 rounded-lg border border-border px-3 py-2 text-sm"><MapPin className="h-4 w-4" /> Navigate</a>
             )}
           </div>
         </Card>
