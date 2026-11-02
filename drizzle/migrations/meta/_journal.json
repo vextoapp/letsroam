@@ -15,6 +15,13 @@
       "when": 1793591142354,
       "tag": "0001_trips_demo_and_creator",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793591525394,
+      "tag": "0002_lock_old_trip_tables",
+      "breakpoints": true
     }
   ]
 }
