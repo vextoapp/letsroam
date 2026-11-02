@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as NewRouteImport } from './routes/new'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TTripIdRouteImport } from './routes/t.$tripId'
 import { Route as TTripIdIndexRouteImport } from './routes/t.$tripId.index'
 import { Route as TTripIdBudgetRouteImport } from './routes/t.$tripId.budget'
@@ -28,6 +30,16 @@ const IndexRoute = IndexRouteImport.update({
 const NewRoute = NewRouteImport.update({
   id: '/new',
   path: '/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TTripIdRoute = TTripIdRouteImport.update({
@@ -74,6 +86,8 @@ const TTripIdRecapRoute = TTripIdRecapRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/new': typeof NewRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/t/$tripId': typeof TTripIdRouteWithChildren
   '/t/$tripId/budget': typeof TTripIdBudgetRoute
   '/t/$tripId/food': typeof TTripIdFoodRoute
@@ -86,6 +100,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/new': typeof NewRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/t/$tripId/budget': typeof TTripIdBudgetRoute
   '/t/$tripId/food': typeof TTripIdFoodRoute
   '/t/$tripId/lists': typeof TTripIdListsRoute
@@ -98,6 +114,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/new': typeof NewRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/t/$tripId': typeof TTripIdRouteWithChildren
   '/t/$tripId/budget': typeof TTripIdBudgetRoute
   '/t/$tripId/food': typeof TTripIdFoodRoute
@@ -112,6 +130,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/new'
+    | '/privacy'
+    | '/terms'
     | '/t/$tripId'
     | '/t/$tripId/budget'
     | '/t/$tripId/food'
@@ -124,6 +144,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/new'
+    | '/privacy'
+    | '/terms'
     | '/t/$tripId/budget'
     | '/t/$tripId/food'
     | '/t/$tripId/lists'
@@ -135,6 +157,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/new'
+    | '/privacy'
+    | '/terms'
     | '/t/$tripId'
     | '/t/$tripId/budget'
     | '/t/$tripId/food'
@@ -148,6 +172,8 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   NewRoute: typeof NewRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   TTripIdRoute: typeof TTripIdRouteWithChildren
 }
 
@@ -165,6 +191,20 @@ declare module '@tanstack/react-router' {
       path: '/new'
       fullPath: '/new'
       preLoaderRoute: typeof NewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/t/$tripId': {
@@ -252,6 +292,8 @@ const TTripIdRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   NewRoute: NewRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   TTripIdRoute: TTripIdRouteWithChildren,
 }
 export const routeTree = rootRouteImport
