@@ -40,6 +40,7 @@ export function SiteFooter() {
           <Link to="/new">Plan a trip</Link>
           <Link to="/t/$tripId" params={{ tripId: DEMO_TRIP_ID }}>Sample trip</Link>
           <Link to="/install">Install app</Link>
+          <Link to="/settings">Settings · AI key</Link>
         </FooterCol>
         <FooterCol title="Help">
           <Link to="/how-it-works">How it works</Link>

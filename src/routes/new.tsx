@@ -2,7 +2,7 @@ import { loadAiKey, deviceId } from "@/lib/ai-key";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Map, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, KeyRound, Map, X } from "lucide-react";
 import { createTrip } from "@/lib/trips.functions";
 import { VIBES, type TripBrief } from "@/lib/plan-schema";
 import { saveTrip } from "@/lib/trip-client";
@@ -41,6 +41,14 @@ function NewTrip() {
   const create = useServerFn(createTrip);
   const navigate = useNavigate();
   const set = <K extends keyof TripBrief>(k: K, v: TripBrief[K]) => setB((p) => ({ ...p, [k]: v }));
+
+  useEffect(() => {
+    const d = sessionStorage.getItem("roam:draft");
+    if (!d) return;
+    sessionStorage.removeItem("roam:draft");
+    try { setB(JSON.parse(d)); setStep(steps.length - 1); } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!busy) return;
@@ -154,6 +162,7 @@ function NewTrip() {
     try {
       const res = await create({ data: { brief: b, aiKey: loadAiKey() ?? undefined, deviceId: deviceId() } });
       if (res.needsKey) {
+        sessionStorage.setItem("roam:draft", JSON.stringify(b));
         setNeedsKey(true);
         setBusy(false);
         return;
