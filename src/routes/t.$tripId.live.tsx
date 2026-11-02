@@ -7,8 +7,7 @@ import { Card, CheckItem, SectionTitle } from "@/components/CheckItem";
 import { useTripCtx } from "@/lib/trip-context";
 import { reworkDay } from "@/lib/trips.functions";
 import { tripQueryKey, uid } from "@/lib/trip-client";
-import { mapsUrl } from "@/lib/plan-schema";
-import { KIND_EMOJI } from "./t.$tripId.plan";
+import { KIND_EMOJI, mapsUrl } from "@/lib/plan-schema";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/t/$tripId/live")({ component: Live });

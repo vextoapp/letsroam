@@ -7,12 +7,11 @@ import { Card, CheckItem, SectionTitle } from "@/components/CheckItem";
 import { useTripCtx } from "@/lib/trip-context";
 import { reworkDay } from "@/lib/trips.functions";
 import { tripQueryKey, money } from "@/lib/trip-client";
-import { mapsUrl, newId, type Plan, type Stop } from "@/lib/plan-schema";
+import { KIND_EMOJI, mapsUrl, newId, type Plan, type Stop } from "@/lib/plan-schema";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/t/$tripId/plan")({ component: PlanPage });
 
-export const KIND_EMOJI: Record<Stop["kind"], string> = { drive: "🚗", sight: "📸", food: "🍽️", activity: "🎯", sleep: "⛺", other: "📍" };
 
 const REMIXES = ["Make it cheaper", "More chill", "More adventure", "Swap in a hidden gem", "Rainy-day version"];
 

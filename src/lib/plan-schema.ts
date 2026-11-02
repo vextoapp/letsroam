@@ -147,3 +147,5 @@ export function tripDays(brief: TripBrief) {
 export function mapsUrl(q: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
+
+export const KIND_EMOJI: Record<Stop["kind"], string> = { drive: "🚗", sight: "📸", food: "🍽️", activity: "🎯", sleep: "⛺", other: "📍" };
