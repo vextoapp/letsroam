@@ -35,14 +35,20 @@ function NewTrip() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [stage, setStage] = useState(0);
+  const [slow, setSlow] = useState(false);
   const create = useServerFn(createTrip);
   const navigate = useNavigate();
   const set = <K extends keyof TripBrief>(k: K, v: TripBrief[K]) => setB((p) => ({ ...p, [k]: v }));
 
   useEffect(() => {
     if (!busy) return;
+    setSlow(false);
     const t = setInterval(() => setStage((s) => Math.min(s + 1, STAGES.length - 1)), 7000);
-    return () => clearInterval(t);
+    const sl = setTimeout(() => setSlow(true), 75000);
+    return () => {
+      clearInterval(t);
+      clearTimeout(sl);
+    };
   }, [busy]);
 
   const addMember = () => {
@@ -149,7 +155,8 @@ function NewTrip() {
       saveTrip({ id: res.id, title: res.title, destination: res.destination, start: b.startDate, end: b.endDate });
       await navigate({ to: "/t/$tripId", params: { tripId: res.id } });
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "Something went wrong.");
+      const msg = e instanceof Error ? e.message : "";
+      setErr(msg && !/fetch|network|\[object/i.test(msg) ? msg : "Couldn't finish planning — check your connection. Your answers are still here.");
       setBusy(false);
     }
   };
@@ -169,7 +176,8 @@ function NewTrip() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-xs text-muted-foreground">This usually takes under a minute.</p>
+        <p className="mt-6 text-xs text-muted-foreground">This usually takes under a minute. Keep this screen open.</p>
+        {slow && <p className="mt-2 text-xs text-muted-foreground">Still going — big trips take a little longer. Your answers are saved if anything goes wrong.</p>}
       </div>
     );
   }
@@ -177,7 +185,7 @@ function NewTrip() {
   const cur = steps[step]!;
   const last = step === steps.length - 1;
   return (
-    <div className="mx-auto flex min-h-screen max-w-xl flex-col px-5 py-6">
+    <div className="mx-auto flex min-h-screen max-w-xl flex-col px-5 py-6 sm:min-h-0 sm:py-16">
       <div className="flex items-center justify-between">
         <Link to="/" className="text-sm text-muted-foreground">✕ Cancel</Link>
         <span className="text-xs text-muted-foreground">{step + 1} / {steps.length}</span>
@@ -186,9 +194,25 @@ function NewTrip() {
         <div className="h-full bg-primary transition-all" style={{ width: `${((step + 1) / steps.length) * 100}%` }} />
       </div>
       <h1 className="trip-heading mt-8 text-5xl">{cur.title}</h1>
-      <div key={step} className="mt-6 flex-1 space-y-4 animate-in fade-in slide-in-from-right-4">{cur.body}</div>
-      {err && <p role="alert" className="mt-4 rounded-lg bg-destructive/20 p-3 text-sm">{err}</p>}
-      <div className="sticky bottom-0 mt-8 flex gap-2 bg-background py-4">
+      <div
+        key={step}
+        className="mt-6 space-y-4 animate-in fade-in slide-in-from-right-4"
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !(e.target instanceof HTMLTextAreaElement) && !(e.target as HTMLElement).dataset.enterOwn && cur.ok && !last) {
+            e.preventDefault();
+            setStep(step + 1);
+          }
+        }}
+      >
+        {cur.body}
+      </div>
+      {err && (
+        <div role="alert" className="mt-4 rounded-lg bg-destructive/20 p-3 text-sm">
+          <p>{err}</p>
+          {last && <button onClick={() => void go()} className="mt-2 font-semibold underline">Try again</button>}
+        </div>
+      )}
+      <div className="sticky bottom-0 mt-8 flex gap-2 bg-background py-4 sm:static">
         {step > 0 && (
           <button onClick={() => setStep(step - 1)} className="rounded-xl border border-border px-4" aria-label="Back"><ArrowLeft className="h-5 w-5" /></button>
         )}
