@@ -11,9 +11,9 @@ export function SiteHeader({ showMyTrips = false }: { showMyTrips?: boolean }) {
           <span className="trip-heading text-2xl">Roam</span>
         </Link>
         <div className="ml-auto hidden items-center gap-5 text-sm text-muted-foreground md:flex">
-          <a href="/#how" className="hover:text-foreground">How it works</a>
+          <Link to="/how-it-works" className="hover:text-foreground">How it works</Link>
           <a href="/#features" className="hover:text-foreground">Features</a>
-          <a href="/#faq" className="hover:text-foreground">FAQ</a>
+          <Link to="/faq" className="hover:text-foreground">FAQ</Link>
           {showMyTrips && <a href="/#my-trips" className="hover:text-foreground">My trips</a>}
         </div>
         <Link to="/new" className="ml-auto inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground md:ml-0">
@@ -38,11 +38,11 @@ export function SiteFooter() {
         <FooterCol title="Product">
           <Link to="/new">Plan a trip</Link>
           <Link to="/t/$tripId" params={{ tripId: DEMO_TRIP_ID }}>Sample trip</Link>
-          <a href="/#install">Install app</a>
+          <Link to="/install">Install app</Link>
         </FooterCol>
         <FooterCol title="Help">
-          <a href="/#how">How it works</a>
-          <a href="/#faq">FAQ</a>
+          <Link to="/how-it-works">How it works</Link>
+          <Link to="/faq">FAQ</Link>
         </FooterCol>
         <FooterCol title="Vexto Apps">
           <a href="https://vexto.app" target="_blank" rel="noopener">More apps</a>

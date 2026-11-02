@@ -4,6 +4,7 @@ import { Sparkles, MapPin, Trash2, ArrowRight, Eye, Lock, Wand2, Share2, Sliders
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { FAQ_SHORT as FAQ } from "@/lib/site-content";
 import { DEMO_TRIP_ID } from "@/lib/demo";
 import hero from "@/assets/twelve-apostles-hero.jpg";
 import { forgetTrip, getSavedTrips, type SavedTrip } from "@/lib/trip-client";
@@ -37,14 +38,7 @@ const FEATURES = [
   [BookOpen, "Trip story", "A recap of stops, spend and awards when you get home."],
 ] as const;
 
-const FAQ = [
-  ["Is it free?", "Yes. Plan as many trips as you like, within a small hourly limit to keep things fair."],
-  ["Do we need accounts?", "No. Each trip has a link and a 6-character code. Your crew joins with both and picks their name."],
-  ["How private is my trip?", "Only people with the link and code can open it. Anyone with both can edit, so share them only with your crew."],
-  ["Does it work offline?", "Yes. Install Roam on your phone and open your trip once — it keeps working without signal and syncs when you're back online."],
-  ["Who makes Roam?", "Vexto Apps (vexto.app), a small studio building simple, privacy-first apps."],
-  ["How accurate is the AI plan?", "It's a strong first draft. Check opening hours, bookings and road conditions, and edit anything that doesn't fit."],
-] as const;
+
 
 function Home() {
   const [trips, setTrips] = useState<SavedTrip[]>([]);
@@ -140,6 +134,7 @@ function Home() {
               </div>
             ))}
           </div>
+          <Link to="/how-it-works" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Read more <ArrowRight className="h-4 w-4" /></Link>
         </section>
 
         <section id="features" className="scroll-mt-20">
@@ -180,6 +175,7 @@ function Home() {
               </AccordionItem>
             ))}
           </Accordion>
+          <Link to="/faq" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">All questions <ArrowRight className="h-4 w-4" /></Link>
           <p className="mt-6 flex items-start gap-2 text-xs text-muted-foreground">
             <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Trips are private to people with the link and code.
           </p>
