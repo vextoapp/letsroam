@@ -137,7 +137,10 @@ function Home() {
               </div>
             ))}
           </div>
-          <Link to="/how-it-works" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Read more <ArrowRight className="h-4 w-4" /></Link>
+          <div className="mt-4 flex flex-wrap gap-5">
+            <Link to="/how-it-works" className="inline-flex items-center gap-1 text-sm font-semibold text-primary">Read more <ArrowRight className="h-4 w-4" /></Link>
+            <Link to="/group-trip-planner" className="inline-flex items-center gap-1 text-sm font-semibold text-primary">Planning with friends? See the group trip planner <ArrowRight className="h-4 w-4" /></Link>
+          </div>
         </section>
 
         <section id="features" className="scroll-mt-20">
