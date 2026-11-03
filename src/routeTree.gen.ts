@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GroupTripPlannerRouteImport } from './routes/group-trip-planner'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as NewRouteImport } from './routes/new'
@@ -35,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroupTripPlannerRoute = GroupTripPlannerRouteImport.update({
+  id: '/group-trip-planner',
+  path: '/group-trip-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowItWorksRoute = HowItWorksRouteImport.update({
@@ -116,6 +122,7 @@ const TTripIdRecapRoute = TTripIdRecapRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/faq': typeof FaqRoute
+  '/group-trip-planner': typeof GroupTripPlannerRoute
   '/how-it-works': typeof HowItWorksRoute
   '/install': typeof InstallRoute
   '/new': typeof NewRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/faq': typeof FaqRoute
+  '/group-trip-planner': typeof GroupTripPlannerRoute
   '/how-it-works': typeof HowItWorksRoute
   '/install': typeof InstallRoute
   '/new': typeof NewRoute
@@ -154,6 +162,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/faq': typeof FaqRoute
+  '/group-trip-planner': typeof GroupTripPlannerRoute
   '/how-it-works': typeof HowItWorksRoute
   '/install': typeof InstallRoute
   '/new': typeof NewRoute
@@ -175,6 +184,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/faq'
+    | '/group-trip-planner'
     | '/how-it-works'
     | '/install'
     | '/new'
@@ -194,6 +204,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/faq'
+    | '/group-trip-planner'
     | '/how-it-works'
     | '/install'
     | '/new'
@@ -212,6 +223,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/faq'
+    | '/group-trip-planner'
     | '/how-it-works'
     | '/install'
     | '/new'
@@ -232,6 +244,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FaqRoute: typeof FaqRoute
+  GroupTripPlannerRoute: typeof GroupTripPlannerRoute
   HowItWorksRoute: typeof HowItWorksRoute
   InstallRoute: typeof InstallRoute
   NewRoute: typeof NewRoute
@@ -256,6 +269,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/group-trip-planner': {
+      id: '/group-trip-planner'
+      path: '/group-trip-planner'
+      fullPath: '/group-trip-planner'
+      preLoaderRoute: typeof GroupTripPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/how-it-works': {
@@ -392,6 +412,7 @@ const TTripIdRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FaqRoute: FaqRoute,
+  GroupTripPlannerRoute: GroupTripPlannerRoute,
   HowItWorksRoute: HowItWorksRoute,
   InstallRoute: InstallRoute,
   NewRoute: NewRoute,
