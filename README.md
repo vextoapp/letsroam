@@ -1,28 +1,120 @@
-# Letsroam
+<div align="center">
 
-Attached is a boy trip plan that I've put up. It's a PDF document, but it covers a boy trip plan. I would love for this plan to be converted into an interactive web page where the four of us can interact with it and see what the plan is, understand what's happening, and see what the itinerary is.
+<img src="public/icon-192.png" alt="Roam logo" width="96" height="96" />
 
-For example, at the bottom there is a checklist of things, so each of us can check off and do things. Do you understand what I'm saying? An interactive thing that we can use as an app while you're preparing for the plan, while we're doing the plan, and while we are about to finish the booster plan. It just helps us ensure that the plan is fun and the app is more fun to use. What do you think?
+# Roam
 
-This project was built with [Lovable](https://lovable.dev).
+**Plan a group trip in minutes. Edit it together. Use it offline on the road.**
 
-**Live app**: https://letsroam.lovable.app
+Free · No sign-up · No tracking · Works offline
 
-## Build with Lovable
+[Live app](https://roam.vexto.app) · [Sample trip](https://roam.vexto.app/t/demo12apostles) · [FAQ](https://roam.vexto.app/faq) · A [Vexto](https://vexto.app) app
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/e3092466-5736-40c5-9cd4-1eb10b68a127).
+</div>
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+---
 
-## Development
+## What is Roam?
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Roam is an AI group trip planner and installable web app (PWA). Answer a few quick questions — where, when, who's coming, budget, food needs, vibe — and Roam drafts the whole trip. Share a link and a 6-character code with your crew and everyone plans, ticks and tracks together, even without signal.
+
+There are no accounts. The trip code is the only key.
+
+## Features
+
+- **Vibe Builder** – a short, swipeable question flow that turns your answers into a trip brief.
+- **AI-drafted plan** – day-by-day itinerary with times, drive legs and map links, must-see sights, meals and recipes matching dietary needs, a grocery list, daily budget, packing list and safety reminders.
+- **Edit together** – everyone with the code can tick items, vote in polls, add notes and log spends.
+- **Remix** – ask the AI to rework a single day ("cheaper", "more chill") or rebalance roles.
+- **Roles & fair chores** – each person gets a fun role and a balanced bring-list.
+- **Live mode** – Now / Next timeline and on-the-day re-planning ("running late", "it's raining").
+- **Budget & settle-up** – planned vs actual spend, per-person share and who-owes-whom.
+- **Trip recap** – a shareable story of the trip once it's over.
+- **Offline-first** – changes queue locally and sync when you're back online.
+- **Bring your own AI key** – one free plan per person, then plug in your own key (OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, Qwen, Mistral, xAI, Groq). Keys stay on the device.
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Framework | [TanStack Start](https://tanstack.com/start) v1 (React 19, SSR, server functions) |
+| Build | Vite 7 |
+| Styling | Tailwind CSS v4, shadcn/ui, Radix primitives |
+| Backend | Lovable Cloud (Postgres with row-level security) |
+| AI | Lovable AI Gateway via the Vercel AI SDK, or the user's own provider key |
+| Offline | `vite-plugin-pwa` service worker + local outbox |
+| Runtime | Edge (Cloudflare Workers compatible) |
+| Tests | Vitest |
+
+## Project structure
+
+```text
+src/
+  routes/            File-based routes (pages + server routes such as sitemap.xml)
+    t.$tripId.*.tsx  Trip screens: overview, plan, lists, food, budget, live, recap
+  components/        Shared UI (site header/footer, install prompt, shadcn/ui)
+  lib/
+    trips.functions.ts  Server functions: create, join, read, write, remix trips
+    trips.server.ts     Server-only helpers: access cookie, hashing, prompts
+    ai.server.ts        AI calls (gateway or user key), structured output
+    plan-schema.ts      Typed schema for the AI-generated plan
+    trip-client.ts      Client sync: polling, optimistic updates, offline outbox
+    limits.ts           Free-plan and remix limits
+    ai-key.ts           Provider list + on-device key storage
+    pwa.ts              Guarded service-worker registration
+public/              Icons, manifest, robots.txt, OG image
+supabase/            Backend config and migrations
+```
+
+## How it works
+
+- **Access:** joining a trip with its code sets a signed, per-device cookie. All reads and writes go through server functions that check it. Database tables have RLS on with no public policies.
+- **Data model:** the AI plan is one JSON document per trip; ticks, votes, spends and notes are separate rows keyed by stable item ids, so remixes don't wipe progress.
+- **Offline:** every write is applied optimistically and queued in a local outbox, then replayed when the connection returns.
+- **Demo trip:** trips flagged `is_demo` are readable without a code and refuse all writes.
+- **AI limits:** one free plan per person (hashed IP / device id) and 10 free remixes per trip per day; beyond that the person's own key is sent per request and never stored on the server.
+
+## Getting started
+
+Requires [Bun](https://bun.sh) (or Node.js 20+ with npm).
 
 ```sh
 git clone <this-repository-url>
 cd <repository-name>
-npm i
-npm run dev
+bun install
+cp .env.example .env   # fill in your backend values
+bun run dev            # http://localhost:8080
 ```
+
+### Scripts
+
+| Command | What it does |
+| --- | --- |
+| `bun run dev` | Start the dev server |
+| `bun run build` | Production build |
+| `bun run preview` | Preview the production build |
+| `bun run lint` | Lint with ESLint |
+| `bun run format` | Format with Prettier |
+| `bunx vitest run` | Run unit tests |
+
+### Environment variables
+
+See [`.env.example`](.env.example). Only publishable keys belong in the client (`VITE_*`). The AI gateway key and other secrets are provided by the hosting environment and must never be committed.
+
+> Offline mode and the install prompt only run on the published site, not in local dev or the editor preview.
+
+## Privacy
+
+No accounts, no ads, no tracking. Trips are stored online so the crew can share them — anyone with the link and code can view and edit a trip. Personal AI keys stay on the device. See the [Privacy policy](https://roam.vexto.app/privacy) and [Terms](https://roam.vexto.app/terms).
+
+## Contributing
+
+Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security issue, follow [SECURITY.md](SECURITY.md).
+
+## Built with Lovable
+
+This project is developed with [Lovable](https://lovable.dev/projects/e3092466-5736-40c5-9cd4-1eb10b68a127). Changes made in Lovable are committed to this repository, and pushes to `main` sync back into Lovable.
+
+## License
+
+All rights reserved © Vexto, unless a `LICENSE` file states otherwise.
