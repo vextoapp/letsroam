@@ -117,4 +117,9 @@ This project is developed with [Lovable](https://lovable.dev/projects/e3092466-5
 
 ## License
 
-All rights reserved © Vexto, unless a `LICENSE` file states otherwise.
+Released under the [MIT License](LICENSE) — © 2026 Vexto. You are free to use,
+copy, modify, merge, publish, distribute, sublicense and sell copies of this
+software, as long as the copyright and licence notice come with it. The software
+is provided as-is, with no warranty.
+
+Questions about the licence or anything else: **vextoapp@proton.me**.
