@@ -4,7 +4,7 @@
 
 Please **do not** open a public issue for security problems.
 
-Email **vextoapp@gmail.com** with:
+Email **vextoapp@proton.me** with:
 
 - a description of the issue and its impact,
 - steps to reproduce,

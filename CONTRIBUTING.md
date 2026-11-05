@@ -34,3 +34,8 @@ bun run build
 ## Commit messages
 
 Short, present tense: `Add remix limit message`, `Fix offline sync on reconnect`.
+
+## Licence
+
+Roam is released under the [MIT License](LICENSE). By opening a pull request you
+agree your contribution is offered under the same licence.
