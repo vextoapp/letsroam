@@ -38,12 +38,12 @@ There are no accounts. The trip code is the only key.
 | Layer | Choice |
 | --- | --- |
 | Framework | [TanStack Start](https://tanstack.com/start) v1 (React 19, SSR, server functions) |
-| Build | Vite 7 |
+| Build | Vite 8 |
 | Styling | Tailwind CSS v4, shadcn/ui, Radix primitives |
-| Backend | Lovable Cloud (Postgres with row-level security) |
-| AI | Lovable AI Gateway via the Vercel AI SDK, or the user's own provider key |
+| Backend | Supabase Postgres (shared `vexto-apps` project, `roam` schema, row-level security) |
+| AI | Cloudflare Workers AI for the free plans, or the user's own provider key, via the Vercel AI SDK |
 | Offline | `vite-plugin-pwa` service worker + local outbox |
-| Runtime | Edge (Cloudflare Workers compatible) |
+| Hosting | Cloudflare Pages (Nitro `cloudflare-pages` preset) |
 | Tests | Vitest |
 
 ## Project structure
@@ -99,7 +99,7 @@ bun run dev            # http://localhost:8080
 
 ### Environment variables
 
-See [`.env.example`](.env.example). Only publishable keys belong in the client (`VITE_*`). The AI gateway key and other secrets are provided by the hosting environment and must never be committed.
+See [`.env.example`](.env.example). Only publishable keys belong in the client (`VITE_*`). Server secrets (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SESSION_SECRET`, `CF_ACCOUNT_ID`, `CF_AI_TOKEN`) are set in the Cloudflare Pages project and must never be committed.
 
 > Offline mode and the install prompt only run on the published site, not in local dev or the editor preview.
 
@@ -110,10 +110,6 @@ No accounts, no ads, no tracking. Trips are stored online so the crew can share 
 ## Contributing
 
 Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security issue, follow [SECURITY.md](SECURITY.md).
-
-## Built with Lovable
-
-This project is developed with [Lovable](https://lovable.dev/projects/e3092466-5736-40c5-9cd4-1eb10b68a127). Changes made in Lovable are committed to this repository, and pushes to `main` sync back into Lovable.
 
 ## License
 
