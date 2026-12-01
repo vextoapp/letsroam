@@ -10,133 +10,10 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "17.1"
   }
-  public: {
+  roam: {
     Tables: {
-      campsite_votes: {
-        Row: {
-          choice: string
-          crew_id: string
-          voted_at: string
-        }
-        Insert: {
-          choice: string
-          crew_id: string
-          voted_at?: string
-        }
-        Update: {
-          choice?: string
-          crew_id?: string
-          voted_at?: string
-        }
-        Relationships: []
-      }
-      checks: {
-        Row: {
-          done_at: string
-          done_by: string
-          item_id: string
-          key: string
-          list_key: string
-          owner: string | null
-        }
-        Insert: {
-          done_at?: string
-          done_by: string
-          item_id: string
-          key: string
-          list_key: string
-          owner?: string | null
-        }
-        Update: {
-          done_at?: string
-          done_by?: string
-          item_id?: string
-          key?: string
-          list_key?: string
-          owner?: string | null
-        }
-        Relationships: []
-      }
-      expenses: {
-        Row: {
-          amount_cents: number
-          category: string
-          created_at: string
-          day_id: string
-          id: string
-          label: string
-          paid_by: string
-        }
-        Insert: {
-          amount_cents?: number
-          category?: string
-          created_at?: string
-          day_id: string
-          id?: string
-          label: string
-          paid_by: string
-        }
-        Update: {
-          amount_cents?: number
-          category?: string
-          created_at?: string
-          day_id?: string
-          id?: string
-          label?: string
-          paid_by?: string
-        }
-        Relationships: []
-      }
-      item_prices: {
-        Row: {
-          cents: number
-          item_id: string
-          key: string
-          list_key: string
-          set_by: string
-          updated_at: string
-        }
-        Insert: {
-          cents?: number
-          item_id: string
-          key: string
-          list_key: string
-          set_by: string
-          updated_at?: string
-        }
-        Update: {
-          cents?: number
-          item_id?: string
-          key?: string
-          list_key?: string
-          set_by?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      notes: {
-        Row: {
-          author: string
-          body: string
-          created_at: string
-          id: string
-        }
-        Insert: {
-          author: string
-          body: string
-          created_at?: string
-          id?: string
-        }
-        Update: {
-          author?: string
-          body?: string
-          created_at?: string
-          id?: string
-        }
-        Relationships: []
-      }
       trip_ai_uses: {
         Row: {
           created_at: string
@@ -256,27 +133,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
-      }
-      trip_settings: {
-        Row: {
-          booked: boolean
-          chosen_site: string | null
-          id: number
-          updated_at: string
-        }
-        Insert: {
-          booked?: boolean
-          chosen_site?: string | null
-          id?: number
-          updated_at?: string
-        }
-        Update: {
-          booked?: boolean
-          chosen_site?: string | null
-          id?: number
-          updated_at?: string
-        }
-        Relationships: []
       }
       trip_votes: {
         Row: {
@@ -483,7 +339,7 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
-  public: {
+  roam: {
     Enums: {},
   },
 } as const

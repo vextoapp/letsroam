@@ -1,5 +1,10 @@
 /** Free AI-planned trips each person gets on Roam's credits before needing their own key. */
 export const FREE_PLANS_PER_CALLER = 1;
+/**
+ * Free AI calls per day across everyone (new plans + remixes). Roam's free planner
+ * runs on Cloudflare Workers AI's free daily allowance, shared with other Vexto apps.
+ */
+export const FREE_AI_PER_DAY = 10;
 /** Free AI remixes / rebalances per trip per day on Roam's credits. */
 export const REMIX_PER_TRIP_PER_DAY = 10;
 

@@ -4,11 +4,24 @@ import { parseUserKey, type UserAiKey } from "./ai-key";
 
 type AiIn = { aiKey?: UserAiKey | undefined; deviceId?: string | undefined };
 
+/** True once today's free AI calls (new free plans + free remixes, across everyone) hit FREE_AI_PER_DAY. */
+async function freeAiExhausted(): Promise<boolean> {
+  const s = await import("./trips.server");
+  const { FREE_AI_PER_DAY } = await import("./limits");
+  const since = new Date(Date.now() - 86400_000).toISOString();
+  const [plans, remixes] = await Promise.all([
+    s.db.from("trips").select("id", { count: "exact", head: true }).eq("used_own_key", false).eq("is_demo", false).gte("created_at", since),
+    s.db.from("trip_ai_uses").select("id", { count: "exact", head: true }).gte("created_at", since),
+  ]);
+  return (plans.count ?? 0) + (remixes.count ?? 0) >= FREE_AI_PER_DAY;
+}
+
 /** Free remixes are capped per trip per day unless the person brings their own key. */
 async function chargeRemix(tripId: string, aiKey?: UserAiKey) {
   if (aiKey) return;
   const s = await import("./trips.server");
   const { overRemixLimit } = await import("./limits");
+  if (await freeAiExhausted()) throw new Error("Roam's free AI changes are used up for today. Add your own AI key in Settings to keep going, or try again tomorrow.");
   const since = new Date(Date.now() - 86400_000).toISOString();
   const { count } = await s.db.from("trip_ai_uses").select("id", { count: "exact", head: true }).eq("trip_id", tripId).gte("created_at", since);
   if (overRemixLimit(count ?? 0)) throw new Error("You've used today's 10 free AI changes for this trip. Add your own AI key in Settings for unlimited changes.");
@@ -45,7 +58,7 @@ export const createTrip = createServerFn({ method: "POST" })
     if (!data.aiKey) {
       const who = data.deviceId ? `creator_hash.eq.${creator_hash},device_id.eq.${data.deviceId}` : `creator_hash.eq.${creator_hash}`;
       const { count } = await s.db.from("trips").select("id", { count: "exact", head: true }).eq("used_own_key", false).eq("is_demo", false).or(who);
-      if (needsOwnKey(count ?? 0)) return { needsKey: true };
+      if (needsOwnKey(count ?? 0) || (await freeAiExhausted())) return { needsKey: true };
     }
     const days = tripDays(b);
     const ai = await generateStructured(planSchema, s.PLANNER_INSTRUCTIONS, s.planPrompt(b, days), data.aiKey);

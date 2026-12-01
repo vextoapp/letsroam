@@ -9,19 +9,59 @@ function zodJsonSchema(s: z.ZodType) {
 }
 import { PROVIDERS, type UserAiKey } from "./ai-key";
 
-const GATEWAY = "https://ai.gateway.lovable.dev/v1";
-const MODEL = "openai/gpt-6-astra";
-const RUN_ID = "X-Lovable-AIG-Run-ID";
+// Free plans run on Cloudflare Workers AI (OpenAI-compatible endpoint, free daily
+// allowance shared with other Vexto apps; see FREE_AI_PER_DAY in limits.ts).
+const FREE_MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct";
 
-function runIdFetch() {
-  let runId: string | undefined;
-  return async (input: RequestInfo | URL, init?: RequestInit) => {
-    const headers = new Headers(init?.headers);
-    if (runId && !headers.has(RUN_ID)) headers.set(RUN_ID, runId);
-    const res = await fetch(input, { ...init, headers });
-    runId ??= res.headers.get(RUN_ID)?.trim() || undefined;
-    return res;
-  };
+// Workers AI sometimes sends a token as a JSON number ("content":300), which the
+// AI SDK rejects. Turn those back into strings, in streams and plain responses.
+function stringifyContent(json: string): string {
+  try {
+    const d = JSON.parse(json);
+    for (const c of d.choices ?? []) {
+      for (const part of [c.delta, c.message]) {
+        if (part && typeof part.content === "number") part.content = String(part.content);
+      }
+    }
+    return JSON.stringify(d);
+  } catch {
+    return json;
+  }
+}
+
+const workersAiFetch: typeof fetch = async (input, init) => {
+  const res = await fetch(input, init);
+  const type = res.headers.get("content-type") ?? "";
+  if (!res.ok || !res.body) return res;
+  if (type.includes("application/json")) {
+    return new Response(stringifyContent(await res.text()), { status: res.status, headers: res.headers });
+  }
+  if (!type.includes("text/event-stream")) return res;
+  let buffer = "";
+  const encoder = new TextEncoder();
+  const fixLine = (line: string) =>
+    line.startsWith("data: ") && line !== "data: [DONE]" ? "data: " + stringifyContent(line.slice(6)) : line;
+  const body = res.body.pipeThrough(new TextDecoderStream()).pipeThrough(
+    new TransformStream<string, Uint8Array>({
+      transform(chunk, controller) {
+        buffer += chunk;
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
+        for (const line of lines) controller.enqueue(encoder.encode(fixLine(line) + "\n"));
+      },
+      flush(controller) {
+        if (buffer) controller.enqueue(encoder.encode(fixLine(buffer)));
+      },
+    }),
+  );
+  return new Response(body, { status: res.status, headers: res.headers });
+};
+
+function freeModel(): LanguageModel {
+  const account = process.env["CF_ACCOUNT_ID"];
+  const token = process.env["CF_AI_TOKEN"];
+  if (!account || !token) throw new Error("AI is not configured for this app.");
+  return createOpenAI({ apiKey: token, baseURL: `https://api.cloudflare.com/client/v4/accounts/${account}/ai/v1`, fetch: workersAiFetch }).chat(FREE_MODEL);
 }
 
 function userModel(u: UserAiKey): LanguageModel {
@@ -51,7 +91,7 @@ function mapError(e: unknown, own: boolean): never {
       throw new Error("Your AI provider couldn't respond. Try again shortly.");
     }
     if (s === 402) throw new Error("Roam's free planner is out of credit right now. Add your own AI key in Settings to keep planning.");
-    if (s === 429) throw new Error("The planner is busy right now. Wait a minute and try again.");
+    if (s === 429) throw new Error("Roam's free planner has hit today's limit. Add your own AI key in Settings to keep planning, or try again tomorrow.");
     if (s === 403) throw new Error("The AI planner isn't available right now.");
     throw new Error("The planner couldn't respond. Try again shortly.");
   }
@@ -66,57 +106,36 @@ export async function generateStructured<S extends z.ZodType>(
   prompt: string,
   userKey?: UserAiKey,
 ): Promise<z.infer<S>> {
-  if (userKey) {
+  const own = !!userKey;
+  const model = userKey ? userModel(userKey) : freeModel();
+  // Workers AI stops at 256 output tokens unless asked for more; a full plan needs several thousand.
+  const limits = own ? {} : { maxOutputTokens: 8192 };
+  // Workers AI's Llama can't do strict structured output (it fails after ~40 s), so the
+  // free planner goes straight to the plain-JSON route below.
+  if (own) {
     try {
-      const r = streamText({ model: userModel(userKey), instructions, prompt, output: Output.object({ schema }) });
+      const r = streamText({ model, instructions, prompt, output: Output.object({ schema }) });
       return (await r.output) as z.infer<S>;
     } catch (e) {
       const formatIssue = NoObjectGeneratedError.isInstance(e) || (APICallError.isInstance(e) && e.statusCode === 400);
-      if (!formatIssue) mapError(e, true);
+      if (!formatIssue) mapError(e, own);
     }
-    // Looser retry: some models can't do strict structured output; ask for plain JSON and validate ourselves.
-    try {
-      const { text } = await generateText({
-        model: userModel(userKey),
-        instructions,
-        prompt: `${prompt}\n\nReply with ONLY a JSON object matching this JSON Schema, no prose, no code fences:\n${JSON.stringify(zodJsonSchema(schema))}`,
-      });
-      const raw = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
-      const parsed = schema.safeParse(JSON.parse(raw));
-      if (parsed.success) return parsed.data as z.infer<S>;
-    } catch (e) {
-      if (APICallError.isInstance(e)) mapError(e, true);
-    }
-    throw new Error("This model struggled with the trip format — try a different model or provider in Settings.");
   }
-  const apiKey = process.env["LOVABLE_API_KEY"];
-  if (!apiKey) throw new Error("AI is not configured for this app.");
-  const provider = createOpenAI({
-    baseURL: GATEWAY,
-    apiKey,
-    headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
-    fetch: runIdFetch(),
-  });
-  const result = streamText({
-    model: provider.responses(MODEL),
-    instructions,
-    prompt,
-    output: Output.object({ schema }),
-    providerOptions: {
-      openai: {
-        forceReasoning: true,
-        reasoningEffort: "low",
-        reasoningSummary: "auto",
-        store: false,
-        include: ["reasoning.encrypted_content"],
-      },
-    },
-  });
+  // Looser retry: some models can't do strict structured output; ask for plain JSON and validate ourselves.
   try {
-    return (await result.output) as z.infer<S>;
+    const { text } = await generateText({
+      model,
+      instructions,
+      ...limits,
+      prompt: `${prompt}\n\nReply with ONLY a JSON object matching this JSON Schema, no prose, no code fences:\n${JSON.stringify(zodJsonSchema(schema))}`,
+    });
+    const raw = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+    const parsed = schema.safeParse(JSON.parse(raw));
+    if (parsed.success) return parsed.data as z.infer<S>;
   } catch (e) {
-    mapError(e, false);
+    if (APICallError.isInstance(e)) mapError(e, own);
   }
+  throw new Error(own ? "This model struggled with the trip format. Try a different model or provider in Settings." : "The planner got muddled. Try again in a moment.");
 }
 
 /** Tiny call to check a person's key works. */
