@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/SiteChrome";
+import { shareTags, breadcrumb } from "@/lib/seo";
 
 const link = "text-primary underline";
 
@@ -20,9 +21,10 @@ export const Route = createFileRoute("/privacy")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
-      { name: "twitter:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
+      ...shareTags("/privacy").meta,
     ],
+    links: shareTags("/privacy").links,
+    scripts: [breadcrumb("Privacy", "/privacy")],
   }),
   component: () => (
     <LegalPage title="Privacy" updated="2 December 2026">

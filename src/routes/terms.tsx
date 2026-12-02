@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LegalPage } from "@/components/SiteChrome";
+import { shareTags, breadcrumb } from "@/lib/seo";
 
 export const Route = createFileRoute("/terms")({
   staticData: { sitemap: true },
@@ -17,9 +18,10 @@ export const Route = createFileRoute("/terms")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
-      { name: "twitter:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
+      ...shareTags("/terms").meta,
     ],
+    links: shareTags("/terms").links,
+    scripts: [breadcrumb("Terms of use", "/terms")],
   }),
   component: () => (
     <LegalPage title="Terms of use" updated="2 December 2026">

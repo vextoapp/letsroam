@@ -8,6 +8,7 @@ import { FAQ_SHORT as FAQ } from "@/lib/site-content";
 import { DEMO_TRIP_ID } from "@/lib/demo";
 import hero from "@/assets/twelve-apostles-hero.jpg";
 import { forgetTrip, getSavedTrips, type SavedTrip } from "@/lib/trip-client";
+import { shareTags, webApplication, faqPage } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -19,9 +20,10 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "Pick a vibe, add your crew, and get a complete group trip plan in a minute." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
-      { name: "twitter:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
+      ...shareTags("/").meta,
     ],
+    links: shareTags("/").links,
+    scripts: [webApplication, faqPage(FAQ)],
   }),
   component: Home,
 });

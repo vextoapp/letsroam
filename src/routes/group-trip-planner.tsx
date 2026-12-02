@@ -2,8 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Compass, Eye, Users, Route as RouteIcon, UtensilsCrossed, Wallet, Radio, WifiOff, Vote, KeyRound } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { DEMO_TRIP_ID } from "@/lib/demo";
+import { shareTags, breadcrumb } from "@/lib/seo";
 
-const URL = "https://letsroam.lovable.app/group-trip-planner";
 const TITLE = "Group trip planner | Plan a trip with friends | Roam";
 const DESC = "Roam is a free group trip planner: pick a vibe, add your crew and get an itinerary, meals, roles, packing and a shared budget. No accounts, works offline.";
 
@@ -16,10 +16,11 @@ export const Route = createFileRoute("/group-trip-planner")({
       { property: "og:title", content: "Group trip planner | Roam" },
       { property: "og:description", content: "Plan a trip with friends: one shared plan, fair roles, shared budget, works offline." },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: URL },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareTags("/group-trip-planner").meta,
     ],
-    links: [{ rel: "canonical", href: URL }],
+    links: shareTags("/group-trip-planner").links,
+    scripts: [breadcrumb("Group trip planner", "/group-trip-planner")],
   }),
   component: Page,
 });

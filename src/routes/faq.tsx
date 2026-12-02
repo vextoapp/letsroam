@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { FAQ_MORE, FAQ_SHORT } from "@/lib/site-content";
+import { shareTags, faqPage, breadcrumb } from "@/lib/seo";
 
 export const Route = createFileRoute("/faq")({
   staticData: { sitemap: true },
@@ -13,9 +14,10 @@ export const Route = createFileRoute("/faq")({
       { property: "og:description", content: "Common questions about planning group trips with Roam." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
-      { name: "twitter:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
+      ...shareTags("/faq").meta,
     ],
+    links: shareTags("/faq").links,
+    scripts: [faqPage([...FAQ_SHORT, ...FAQ_MORE]), breadcrumb("FAQ", "/faq")],
   }),
   component: FaqPage,
 });

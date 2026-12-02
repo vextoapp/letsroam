@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { CheckCircle2, Download, Monitor, Smartphone, WifiOff } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { shareTags, breadcrumb } from "@/lib/seo";
 
 export const Route = createFileRoute("/install")({
   staticData: { sitemap: true },
@@ -13,9 +14,10 @@ export const Route = createFileRoute("/install")({
       { property: "og:description", content: "Add Roam to your home screen and keep your trip working offline." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
-      { name: "twitter:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
+      ...shareTags("/install").meta,
     ],
+    links: shareTags("/install").links,
+    scripts: [breadcrumb("Install", "/install")],
   }),
   component: InstallPage,
 });

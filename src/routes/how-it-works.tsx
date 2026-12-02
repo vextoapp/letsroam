@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { BookOpen, Eye, Radio, Share2, SlidersHorizontal, UserPlus, Wallet, Route as RouteIcon, Shuffle, Compass } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { DEMO_TRIP_ID } from "@/lib/demo";
+import { shareTags, breadcrumb } from "@/lib/seo";
 
 export const Route = createFileRoute("/how-it-works")({
   staticData: { sitemap: true },
@@ -13,9 +14,10 @@ export const Route = createFileRoute("/how-it-works")({
       { property: "og:description", content: "From vibe to finished group trip in a few simple steps." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
-      { name: "twitter:image", content: "https://fourboysandapostles.lovable.app/og-image.png" },
+      ...shareTags("/how-it-works").meta,
     ],
+    links: shareTags("/how-it-works").links,
+    scripts: [breadcrumb("How it works", "/how-it-works")],
   }),
   component: HowPage,
 });

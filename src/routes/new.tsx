@@ -7,6 +7,7 @@ import { createTrip } from "@/lib/trips.functions";
 import { VIBES, type TripBrief } from "@/lib/plan-schema";
 import { saveTrip } from "@/lib/trip-client";
 import { cn } from "@/lib/utils";
+import { shareTags, breadcrumb } from "@/lib/seo";
 
 export const Route = createFileRoute("/new")({
   staticData: { sitemap: true },
@@ -17,8 +18,11 @@ export const Route = createFileRoute("/new")({
       { property: "og:title", content: "Plan a trip with the Roam Vibe Builder" },
       { property: "og:description", content: "Pick a vibe, add your crew and let AI plan the trip." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...shareTags("/new").meta,
     ],
+    links: shareTags("/new").links,
+    scripts: [breadcrumb("Plan a trip", "/new")],
   }),
   component: NewTrip,
 });
