@@ -1,6 +1,7 @@
 {
   "name": "letsroam",
   "private": true,
+  "version": "1.1.0",
   "sideEffects": false,
   "type": "module",
   "license": "MIT",

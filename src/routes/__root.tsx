@@ -113,6 +113,12 @@ function RootShell({ children }: { children: ReactNode }) {
       <body>
         {children}
         <Scripts />
+        {/* Cloudflare Web Analytics: cookie-free visit counts (see /privacy). */}
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={'{"token": "597dd708106e4f5882459737a96ad990"}'}
+        />
       </body>
     </html>
   );

@@ -67,7 +67,7 @@ function SettingsPage() {
         <h1 className="trip-heading text-5xl">Settings</h1>
         <section className="mt-8 rounded-2xl border border-border bg-card p-5">
           <h2 className="flex items-center gap-2 text-lg font-semibold"><KeyRound className="h-5 w-5 text-primary" /> Your AI key</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Your first trip is planned on us. After that, Roam uses your own AI key to plan trips and remix days — you only pay your provider for what you use.</p>
+          <p className="mt-2 text-sm text-muted-foreground">Your first trip is planned on us. After that, Roam uses your own AI key to plan trips and remix days. You only pay your provider for what you use.</p>
 
           <div className="mt-5 grid grid-cols-2 gap-2">
             {PROVIDERS.filter((x) => x.featured).map((x) => (

@@ -76,7 +76,7 @@ function NewTrip() {
         <>
           <Field label="Starting from"><input className={inputCls} value={b.from} onChange={(e) => set("from", e.target.value)} placeholder="e.g. Canberra" aria-label="Starting from" /></Field>
           <Field label="Heading to"><input className={inputCls} disabled={b.surprise} value={b.surprise ? "🎁 Surprise me" : b.to} onChange={(e) => set("to", e.target.value)} placeholder="e.g. Great Ocean Road" aria-label="Heading to" /></Field>
-          <Toggle on={b.surprise} onClick={() => set("surprise", !b.surprise)}>🎁 Surprise me — let Roam pick</Toggle>
+          <Toggle on={b.surprise} onClick={() => set("surprise", !b.surprise)}>🎁 Surprise me: let Roam pick</Toggle>
         </>
       ),
     },
@@ -173,7 +173,7 @@ function NewTrip() {
       await navigate({ to: "/t/$tripId", params: { tripId: res.id } });
     } catch (e) {
       const msg = e instanceof Error ? e.message : "";
-      setErr(msg && !/fetch|network|\[object/i.test(msg) ? msg : "Couldn't finish planning — check your connection. Your answers are still here.");
+      setErr(msg && !/fetch|network|\[object/i.test(msg) ? msg : "Couldn't finish planning. Check your connection. Your answers are still here.");
       setBusy(false);
     }
   };
@@ -194,7 +194,7 @@ function NewTrip() {
           ))}
         </ul>
         <p className="mt-6 text-xs text-muted-foreground">This usually takes under a minute. Keep this screen open.</p>
-        {slow && <p className="mt-2 text-xs text-muted-foreground">Still going — big trips take a little longer. Your answers are saved if anything goes wrong.</p>}
+        {slow && <p className="mt-2 text-xs text-muted-foreground">Still going. Big trips take a little longer. Your answers are saved if anything goes wrong.</p>}
       </div>
     );
   }

@@ -1,5 +1,5 @@
 import { useSession } from "@tanstack/react-start/server";
-import { createHash } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { TripBrief } from "./plan-schema";
 
@@ -45,15 +45,15 @@ export async function hasAccess(tripId: string) {
 
 export async function requireAccess(tripId: string) {
   const { data } = await db.from("trips").select("is_demo").eq("id", tripId).maybeSingle();
-  if (data?.is_demo) throw new Error("This is a sample trip — plan your own to make changes.");
+  if (data?.is_demo) throw new Error("This is a sample trip. Plan your own to make changes.");
   if (!(await hasAccess(tripId))) throw new Error("Enter the trip code to open this trip.");
 }
 
-/** Hashed caller IP, used only to cap how many trips one person can create per hour. */
+/** Keyed hash of the caller IP (so it can't be reversed), used only to count free AI plans. */
 export async function callerHash() {
   const { getRequestHeader } = await import("@tanstack/react-start/server");
   const ip = getRequestHeader("cf-connecting-ip") ?? getRequestHeader("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  return createHash("sha256").update(`roam-ip:${ip}`).digest("hex");
+  return createHmac("sha256", process.env["SESSION_SECRET"]!).update(`roam-ip:${ip}`).digest("hex");
 }
 
 export const PLANNER_INSTRUCTIONS = `You are Roam, a witty, practical group-trip planner.

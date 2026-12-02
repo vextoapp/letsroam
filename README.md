@@ -16,7 +16,7 @@ Free · No sign-up · No tracking · Works offline
 
 ## What is Roam?
 
-Roam is an AI group trip planner and installable web app (PWA). Answer a few quick questions — where, when, who's coming, budget, food needs, vibe — and Roam drafts the whole trip. Share a link and a 6-character code with your crew and everyone plans, ticks and tracks together, even without signal.
+Roam is an AI group trip planner and installable web app (PWA). Answer a few quick questions (where, when, who's coming, budget, food needs, vibe) and Roam drafts the whole trip. Share a link and a 6-character code with your crew and everyone plans, ticks and tracks together, even without signal.
 
 There are no accounts. The trip code is the only key.
 
@@ -105,15 +105,15 @@ See [`.env.example`](.env.example). Only publishable keys belong in the client (
 
 ## Privacy
 
-No accounts, no ads, no tracking. Trips are stored online so the crew can share them — anyone with the link and code can view and edit a trip. Personal AI keys stay on the device. See the [Privacy policy](https://roam.vexto.app/privacy) and [Terms](https://roam.vexto.app/terms).
+No accounts, no ads, no ad tracking. Trips are stored online so the crew can share them: anyone with the link and code can view, edit or delete a trip. Personal AI keys are saved only on the device and never stored by Roam. See the [Privacy policy](https://roam.vexto.app/privacy) and [Terms](https://roam.vexto.app/terms).
 
 ## Contributing
 
-Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). To report a security issue, follow [SECURITY.md](SECURITY.md).
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security issue, follow [SECURITY.md](SECURITY.md).
 
 ## License
 
-Released under the [MIT License](LICENSE) — © 2026 Vexto. You are free to use,
+Released under the [MIT License](LICENSE), © 2026 Vexto. You are free to use,
 copy, modify, merge, publish, distribute, sublicense and sell copies of this
 software, as long as the copyright and licence notice come with it. The software
 is provided as-is, with no warranty.

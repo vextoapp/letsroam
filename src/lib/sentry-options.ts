@@ -15,6 +15,8 @@ export const EXPECTED_ERRORS = [
   "Enter the trip code",
   "That AI key didn't work",
   "Your AI provider",
+  // Someone closed the tab or lost signal mid-request; nothing to fix.
+  "The client has disconnected",
 ];
 
 export const dataCollection: {

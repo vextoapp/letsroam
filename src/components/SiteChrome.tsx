@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { APP_VERSION } from "@/lib/version";
 import { Compass } from "lucide-react";
 import logo from "@/assets/roam-logo.png";
 import { DEMO_TRIP_ID } from "@/lib/demo";
@@ -58,8 +59,8 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-5xl flex-col gap-1 px-5 py-4 text-xs text-muted-foreground sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} Roam · Made by <a href="https://vexto.app" target="_blank" rel="noopener" className="underline hover:text-foreground">Vexto Apps</a> — privacy-first micro apps</span>
-          <span>Plans made with AI — double-check bookings and conditions.</span>
+          <span>© {new Date().getFullYear()} Roam · Made by <a href="https://vexto.app" target="_blank" rel="noopener" className="underline hover:text-foreground">Vexto Apps</a> · privacy-first micro apps · v{APP_VERSION}</span>
+          <span>Plans are made with AI, so double-check bookings and conditions.</span>
         </div>
       </div>
     </footer>

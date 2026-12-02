@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
 
 const STEPS = [
   [SlidersHorizontal, "Tell us the vibe", "Where, when, who's coming and how wild it should get."],
-  [RouteIcon, "Get the whole plan", "Days, stops, meals, groceries, packing and roles — in about a minute."],
+  [RouteIcon, "Get the whole plan", "Days, stops, meals, groceries, packing and roles, in about a minute."],
   [Share2, "Share & go", "Send the link and code to the crew. Tick, vote and track spend together."],
 ] as const;
 
@@ -36,7 +36,7 @@ const FEATURES = [
   [SlidersHorizontal, "Vibe-based planning", "Chill, Chaos Mode, Foodie… the whole plan bends to the mood."],
   [Users, "Roles & fair chores", "Everyone gets a role and a fair bring-list. One tap to rebalance."],
   [Radio, "Live trip mode", "Now / Next on the road. Running late or raining? Re-plan the rest of the day."],
-  [Wallet, "Shared budget", "Log spends as you go and see who owes who — fewest transfers."],
+  [Wallet, "Shared budget", "Log spends as you go and see who owes who in the fewest transfers."],
   [WifiOff, "Works offline", "Install it on your phone. No signal on the coast road? Still works."],
   [BookOpen, "Trip story", "A recap of stops, spend and awards when you get home."],
 ] as const;
@@ -81,7 +81,7 @@ function Home() {
             <span className="text-primary">We plan the trip.</span>
           </h1>
           <p className="mt-4 max-w-xl text-lg text-muted-foreground">
-            Itinerary, meals, groceries, packing, roles for every mate and a budget — drafted in a minute, edited together, used live on the road.
+            Itinerary, meals, groceries, packing, roles for every mate and a budget. Drafted in a minute, edited together, used live on the road.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/new" className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-4 font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-[1.02]">
@@ -163,7 +163,7 @@ function Home() {
           <div className="relative max-w-md p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-primary">Sample trip</p>
             <h2 className="trip-heading mt-2 text-4xl">Four mates, the Twelve Apostles</h2>
-            <p className="mt-2 text-sm text-muted-foreground">A real 3-day road trip from Canberra — itinerary, halal meals, roles and budget. Read-only, so poke around.</p>
+            <p className="mt-2 text-sm text-muted-foreground">A real 3-day road trip from Canberra: itinerary, halal meals, roles and budget. Read-only, so poke around.</p>
             <Link to="/t/$tripId" params={{ tripId: DEMO_TRIP_ID }} className="mt-5 inline-flex items-center gap-2 rounded-lg bg-secondary px-4 py-2 text-sm font-semibold">
               Take a look <ArrowRight className="h-4 w-4" />
             </Link>

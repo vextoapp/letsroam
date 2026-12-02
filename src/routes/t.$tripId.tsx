@@ -59,7 +59,7 @@ function TripLayout() {
   if (q.isLoading) return <Splash text="Loading your trip…" />;
   if (q.isError) return <Splash text="Couldn't open this trip. Check your connection and try again." />;
   if (q.data?.status === "locked") return <CodeGate tripId={tripId} />;
-  if (q.data?.status === "missing") return <Splash text="This trip doesn't exist any more — it may have been deleted." still />;
+  if (q.data?.status === "missing") return <Splash text="This trip doesn't exist any more. It may have been deleted." still />;
   if (!ready || !ready.bundle.trip.plan) return <Splash text="This trip has no plan yet." />;
 
   const { bundle } = ready;
@@ -117,7 +117,7 @@ function TripLayout() {
       <div className="min-h-screen pb-24">
         {demo && (
           <div className="flex items-center justify-center gap-2 bg-primary px-4 py-2 text-center text-sm font-semibold text-primary-foreground">
-            <Eye className="h-4 w-4" /> Sample trip — look around.
+            <Eye className="h-4 w-4" /> Sample trip. Look around.
             <Link to="/new" className="underline">Plan your own</Link>
           </div>
         )}
