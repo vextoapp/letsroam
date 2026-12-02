@@ -60,6 +60,9 @@ const SECURITY_HEADERS: Record<string, string> = {
 function withSecurityHeaders(response: Response): Response {
   const res = new Response(response.body, response);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v);
+  // Never let the vexto.app edge cache an error. During a deploy an old edge can 404 a
+  // brand-new /assets file, and a cached 404 breaks the page for hours.
+  if (res.status >= 400) res.headers.set("Cache-Control", "no-store");
   return res;
 }
 
