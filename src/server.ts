@@ -1,7 +1,10 @@
 import "./lib/error-capture";
 
+import * as Sentry from "@sentry/cloudflare";
+
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { SENTRY_DSN, EXPECTED_ERRORS, dataCollection, scrubEvent } from "./lib/sentry-options";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -60,7 +63,7 @@ function withSecurityHeaders(response: Response): Response {
   return res;
 }
 
-export default {
+const app = {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     if (new URL(request.url).pathname === "/health.json") {
       return withSecurityHeaders(Response.json({ status: "ok" }));
@@ -76,5 +79,36 @@ export default {
         headers: { "content-type": "text/html; charset=utf-8" },
       });
     }
+  },
+};
+
+// Errors only (no tracing). Disabled when the DSN is unset (local dev).
+const sentryApp = Sentry.withSentry(
+  () => ({
+    dsn: SENTRY_DSN,
+    environment: import.meta.env.MODE,
+    dataCollection,
+    ignoreErrors: EXPECTED_ERRORS,
+    beforeBreadcrumb: () => null,
+    beforeSend: scrubEvent,
+  }),
+  app as unknown as Parameters<typeof Sentry.withSentry>[1],
+);
+
+type CloudflareRequest = Request & {
+  runtime?: { cloudflare?: { env?: unknown; context?: unknown } };
+};
+
+// Nitro calls this entry with the request only and puts Cloudflare's env and
+// context on request.runtime. Pass them on so Sentry can send after replying.
+export default {
+  fetch(request: CloudflareRequest) {
+    const cf = request.runtime?.cloudflare;
+    const call = (
+      sentryApp as unknown as {
+        fetch: (r: Request, env: unknown, ctx: unknown) => Promise<Response>;
+      }
+    ).fetch;
+    return call(request, cf?.env ?? {}, cf?.context);
   },
 };
