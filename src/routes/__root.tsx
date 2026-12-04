@@ -109,6 +109,20 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Lighthouse: our own cookie-free analytics (see /privacy). Events: src/lib/lighthouse.ts. */}
+        <script
+          defer
+          src="https://lighthouse.vexto.app/l.js"
+          data-app="roam"
+          integrity="sha384-n15pUIOuuS4+h5/6F12STrgY/ICKhfaSc0uf4eB4v83tIiD9qwA0SuZkDNSsJOgv"
+          crossOrigin="anonymous"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'window.lighthouse=window.lighthouse||{q:[],track:function(){this.q.push(["track"].concat([].slice.call(arguments)))},identify:function(){this.q.push(["identify"].concat([].slice.call(arguments)))}}',
+          }}
+        />
       </head>
       <body>
         {children}

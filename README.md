@@ -6,7 +6,7 @@
 
 **Plan a group trip in minutes. Edit it together. Use it offline on the road.**
 
-Free · No sign-up · No tracking · Works offline
+Free · No sign-up · No ad tracking · Works offline
 
 [Live app](https://roam.vexto.app) · [Sample trip](https://roam.vexto.app/t/demo12apostles) · [FAQ](https://roam.vexto.app/faq) · A [Vexto](https://vexto.app) app
 

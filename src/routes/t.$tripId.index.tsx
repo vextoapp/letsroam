@@ -9,6 +9,7 @@ import { useTripCtx } from "@/lib/trip-context";
 import { rebalanceRoles } from "@/lib/trips.functions";
 import { tripQueryKey } from "@/lib/trip-client";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/lighthouse";
 
 export const Route = createFileRoute("/t/$tripId/")({ staticData: { sitemap: false }, component: Overview });
 
@@ -40,10 +41,16 @@ function Overview() {
   const link = typeof window !== "undefined" ? `${window.location.origin}/t/${tripId}` : "";
   const share = async () => {
     const text = `Join our trip "${plan.title}" on Roam: ${link}${code ? `\nTrip code: ${code}` : ""}`;
-    if (navigator.share) await navigator.share({ text }).catch(() => {});
-    else {
+    if (navigator.share) {
+      // Rejects when the person cancels the share sheet, so only a real share is counted.
+      await navigator.share({ text }).then(
+        () => track("trip_shared"),
+        () => {},
+      );
+    } else {
       await navigator.clipboard.writeText(text);
       setCopied(true);
+      track("trip_shared");
     }
   };
 
@@ -87,7 +94,7 @@ function Overview() {
           <button onClick={share} className="flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
             <Share2 className="h-4 w-4" /> {copied ? "Copied!" : "Share link + code"}
           </button>
-          <button onClick={() => void navigator.clipboard.writeText(link)} className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm" aria-label="Copy link">
+          <button onClick={() => void navigator.clipboard.writeText(link).then(() => track("trip_shared"))} className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm" aria-label="Copy link">
             <Copy className="h-4 w-4" />
           </button>
         </div>

@@ -93,7 +93,7 @@ function Home() {
               <Eye className="h-5 w-5" /> See a sample trip
             </Link>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">Free · No sign-up · No tracking · Works offline</p>
+          <p className="mt-4 text-sm text-muted-foreground">Free · No sign-up · No ad tracking · Works offline</p>
         </div>
       </section>
 
