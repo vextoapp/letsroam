@@ -33,7 +33,7 @@ const POINTS = [
   [Wallet, "Shared budget and settle-up", "Log spends as you go and see who owes who with the fewest transfers."],
   [Radio, "Live trip mode", "Now / Next on the road. Running late or raining? Re-plan the rest of the day."],
   [WifiOff, "Works offline", "Install Roam on your phone, open the trip once, and it keeps working without signal. Changes sync when you're back online."],
-  [KeyRound, "Private by design", "No sign-up and no tracking. Only people with the link and code can open your trip."],
+  [KeyRound, "Private by design", "No sign-up and no ad tracking. Only people with the link and code can open your trip."],
 ] as const;
 
 function Page() {

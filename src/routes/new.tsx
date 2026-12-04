@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, KeyRound, Map, X } from "lucide-react";
 import { createTrip } from "@/lib/trips.functions";
 import { VIBES, type TripBrief } from "@/lib/plan-schema";
 import { saveTrip } from "@/lib/trip-client";
+import { track } from "@/lib/lighthouse";
 import { cn } from "@/lib/utils";
 import { shareTags, breadcrumb } from "@/lib/seo";
 
@@ -174,6 +175,7 @@ function NewTrip() {
       }
       localStorage.setItem(`roam:code:${res.id}`, res.code);
       saveTrip({ id: res.id, title: res.title, destination: res.destination, start: b.startDate, end: b.endDate });
+      track("trip_created");
       await navigate({ to: "/t/$tripId", params: { tripId: res.id } });
     } catch (e) {
       const msg = e instanceof Error ? e.message : "";
