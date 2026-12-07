@@ -27,7 +27,7 @@ export const Route = createFileRoute("/privacy")({
     scripts: [breadcrumb("Privacy", "/privacy")],
   }),
   component: () => (
-    <LegalPage title="Privacy" updated="4 December 2026">
+    <LegalPage title="Privacy" updated="7 December 2026">
       <section>
         <h2>Who we are</h2>
         <p>
@@ -117,14 +117,9 @@ export const Route = createFileRoute("/privacy")({
             recordings.
           </li>
           <li>
-            <strong>Visit counts:</strong> Cloudflare Web Analytics counts page views. It sees the
-            page address, where you came from, your browser, device type and country, and uses no
-            cookies, no fingerprinting and no tracking across sites.
-          </li>
-          <li>
             <strong>Lighthouse:</strong> we count visits and a few actions (like creating or sharing
             a trip) with Lighthouse, our own cookie-free analytics. It stores no IP addresses,
-            cookies or personal details, and nothing you type.
+            cookies or personal details, and nothing you type. For each visit it notes only the page, the site you came from, your country, device type, browser and operating system, plus a visitor ID that resets every day.
           </li>
           <li>
             <strong>Hosting, fonts and maps:</strong> Roam is hosted on Cloudflare and fonts load
