@@ -27,7 +27,7 @@ export const Route = createFileRoute("/privacy")({
     scripts: [breadcrumb("Privacy", "/privacy")],
   }),
   component: () => (
-    <LegalPage title="Privacy" updated="4 December 2026">
+    <LegalPage title="Privacy" updated="7 December 2026">
       <section>
         <h2>Who we are</h2>
         <p>
@@ -115,11 +115,6 @@ export const Route = createFileRoute("/privacy")({
             we can fix it. Reports contain the error and technical details like your browser, not
             your trip, and we've turned off IP addresses, cookies, click trails and screen
             recordings.
-          </li>
-          <li>
-            <strong>Visit counts:</strong> Cloudflare Web Analytics counts page views. It sees the
-            page address, where you came from, your browser, device type and country, and uses no
-            cookies, no fingerprinting and no tracking across sites.
           </li>
           <li>
             <strong>Lighthouse:</strong> we count visits and a few actions (like creating or sharing
