@@ -38,6 +38,8 @@ export const dataCollection: {
 type SentryEvent = {
   request?: { url?: string | undefined; query_string?: unknown; data?: unknown };
   exception?: { values?: { type?: string; value?: string }[] };
+  extra?: unknown;
+  contexts?: { culture?: unknown };
 };
 
 export function scrubEvent<T extends SentryEvent>(event: T): T {
@@ -46,9 +48,13 @@ export function scrubEvent<T extends SentryEvent>(event: T): T {
     delete event.request.query_string;
     delete event.request.data;
   }
+  // What the crashed callback was called with (event details, the clicked button's label).
+  delete event.extra;
+  // Timezone and language.
+  delete event.contexts?.culture;
   // JSON.parse errors quote part of the input, which can be trip data.
   for (const ex of event.exception?.values ?? []) {
-    if (ex.type === "SyntaxError") ex.value = "Invalid JSON";
+    if (ex.type?.endsWith("SyntaxError")) ex.value = "Invalid JSON";
   }
   return event;
 }
